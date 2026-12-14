@@ -6,7 +6,6 @@ import {
   Layers,
   ArrowUpRight,
   Filter,
-  Star,
   RefreshCw,
   Search,
   CheckCircle2,
@@ -14,7 +13,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { fetchGitHubProjects } from '../services/githubService';
 
 import ToDoImage from '../assets/taskmaster.png';
@@ -22,19 +21,13 @@ import FinMateImage from '../assets/FinMate.jpeg';
 import InceptIQImage from '../assets/inceptIQ.png';
 import ScholarCatalystImage from '../assets/scholarcatalyst.png';
 import FunfyImage from '../assets/funfy.png';
+import CampusSpaceImage from '../assets/campusspace.jpg';
+import CommunitySyncImage from '../assets/communitysync.jpg';
+import BarcelonaImage from '../assets/barcelona.jpg';
 import ProjectModal from './ProjectModal';
 
 const categories = ['All', 'Full Stack', 'Frontend', 'Backend'];
-const FEATURED_IDS = ['campuskart', 'rishiraj-auth', 'inceptiq'];
-
-const gradients = [
-  'from-violet-600/30 to-indigo-800/30',
-  'from-blue-600/30 to-cyan-800/30',
-  'from-emerald-600/30 to-teal-800/30',
-  'from-amber-600/30 to-orange-800/30',
-  'from-rose-600/30 to-pink-800/30',
-  'from-fuchsia-600/30 to-purple-800/30',
-];
+const FEATURED_IDS = ['campuskart', 'funfy', 'inceptiq'];
 
 // Shared with the backend showcase route.
 // eslint-disable-next-line react-refresh/only-export-components
@@ -43,7 +36,7 @@ export const projects = [
     id: 'campuskart',
     title: 'CampusSpace',
     category: 'Full Stack',
-    description: 'A student marketplace for campus buying, selling, messaging, and events.',
+    description: 'Founder-led student marketplace for campus buying, selling, messaging, and events.',
     longDescription:
       'I founded CampusSpace to make student-to-student trading easier within a campus community. The live product brings listings, direct messaging, and an events hub into one place.',
     highlights: [
@@ -60,7 +53,7 @@ export const projects = [
     tags: ['Marketplace', 'Web App', 'Product'],
     github: null,
     demo: 'https://campusspacee.com/',
-    image: null,
+    image: CampusSpaceImage,
     alt: 'CampusSpace student marketplace',
   },
   {
@@ -232,14 +225,31 @@ export const projects = [
     tags: ['Python', 'JavaScript', 'Web'],
     github: 'https://github.com/13507-IN/Barcelona',
     demo: 'https://barcalona.vercel.app',
-    image: null,
+    image: BarcelonaImage,
     alt: 'Barcelona football site',
+  },
+  {
+    id: 'communitysync',
+    title: 'CommunitySync',
+    category: 'Full Stack',
+    description: 'A civic platform where citizens can report community problems directly to government authorities for tracking and resolution.',
+    longDescription:
+      'CommunitySync connects everyday citizens, NGOs, and top government authorities on one transparent platform. People can list local issues, track progress on a shared map and dashboard, and hold authorities accountable through resolution.',
+    highlights: [
+      'Direct citizen-to-government issue reporting and escalation',
+      'Interactive map and impact dashboard for tracking resolution progress',
+      'Built for transparency, accountability, and collaboration with NGOs',
+    ],
+    tags: ['Civic Tech', 'Full Stack', 'Dashboard', 'Web App'],
+    github: null,
+    demo: null,
+    image: CommunitySyncImage,
+    alt: 'CommunitySync civic issue reporting platform preview',
   },
 ];
 
 export default function Projects() {
   const [projectList, setProjectList] = useState(projects);
-  const [isSyncing, setIsSyncing] = useState(false);
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllOther, setShowAllOther] = useState(false);
@@ -247,7 +257,6 @@ export default function Projects() {
 
   useEffect(() => {
     let isMounted = true;
-    setIsSyncing(true);
 
     fetchGitHubProjects(projects)
       .then((merged) => {
@@ -257,9 +266,6 @@ export default function Projects() {
       })
       .catch((err) => {
         console.warn('GitHub auto-sync error:', err);
-      })
-      .finally(() => {
-        if (isMounted) setIsSyncing(false);
       });
 
     return () => {
@@ -304,27 +310,16 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section-shell relative overflow-hidden bg-background">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-primary/8 rounded-full blur-[140px] pointer-events-none -z-10" />
-
       {/* SECTION 1: TOP 3 FLAGSHIP SHOWCASE */}
       <div className="page-width mb-14 sm:mb-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="flex items-center gap-2 mb-2.5">
-              <span className="section-kicker m-0">Flagship Works // 01 — 03</span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-400">
-                <span className={`h-1.5 w-1.5 rounded-full bg-emerald-400 ${isSyncing ? 'animate-ping' : 'animate-pulse'}`} />
-                {isSyncing ? 'Syncing GitHub...' : 'Live Synced'}
-              </span>
-            </div>
-            <h2 className="section-heading text-foreground">
-              Core Works & Case Studies
-            </h2>
+            <h2 className="section-heading text-foreground">Selected work</h2>
           </div>
 
           <p className="text-muted text-sm sm:text-base max-w-md">
-            Three marquee systems highlighting founder-led product design, security protocols, and SaaS AI workflows.
+            A student marketplace, a browser-based design studio, and a startup
+            analysis workflow. Each solves a different product problem.
           </p>
         </div>
 
@@ -343,14 +338,12 @@ export default function Projects() {
             {featuredProjects[1] && (
               <FeaturedDualCard
                 project={featuredProjects[1]}
-                indexLabel="02 // BACKEND & SECURITY"
                 onInspect={() => setSelectedProject(featuredProjects[1])}
               />
             )}
             {featuredProjects[2] && (
               <FeaturedDualCard
                 project={featuredProjects[2]}
-                indexLabel="03 // AI SAAS & WAR ROOM"
                 onInspect={() => setSelectedProject(featuredProjects[2])}
               />
             )}
@@ -359,11 +352,10 @@ export default function Projects() {
       </div>
 
       {/* SECTION 2: ALL OTHER PROJECTS & GITHUB REPOSITORIES */}
-      <div className="page-width pt-10 border-t border-border/70">
+      <div className="page-width pt-10">
         <div className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <span className="section-kicker m-0 text-muted-2">Explore The Archive</span>
-            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-1">
+          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-1">
               All Projects & Repositories
             </h3>
             <p className="text-xs sm:text-sm text-muted mt-1">
@@ -386,14 +378,14 @@ export default function Projects() {
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border bg-surface/80 p-1 backdrop-blur-md">
+            <div className="flex flex-wrap items-center gap-1">
               {categories.map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all duration-200 ${
+                  className={`px-3 py-2 text-sm font-semibold transition-colors ${
                     activeCategory === cat
-                      ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20'
+                      ? 'bg-primary text-primary-foreground'
                       : 'text-muted hover:text-foreground hover:bg-surface-2'
                   }`}
                 >
@@ -423,7 +415,6 @@ export default function Projects() {
                 >
                   <ProjectCard
                     project={project}
-                    index={index}
                     onInspect={() => setSelectedProject(project)}
                   />
                 </Motion.div>
@@ -437,7 +428,7 @@ export default function Projects() {
           <div className="mt-10 text-center">
             <button
               onClick={() => setShowAllOther((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2/90 px-6 py-2.5 text-xs sm:text-sm font-semibold text-foreground hover:border-primary/50 hover:bg-surface-3 transition-all shadow-sm"
+              className="inline-flex items-center gap-2 bg-surface-3 px-6 py-3 text-sm font-semibold text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
             >
               <span>{showAllOther ? 'Show Less' : `View All Projects (${filteredOtherProjects.length})`}</span>
               {showAllOther ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -464,16 +455,6 @@ function FeaturedHeroCard({ project, onInspect }) {
       <div className="grid gap-8 lg:grid-cols-12 items-center">
         {/* Left Side: Editorial Story Details */}
         <div className="lg:col-span-7 space-y-5">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full border border-primary/40 bg-primary/15 px-3 py-1 text-xs font-bold tracking-wider uppercase text-primary">
-              01 // FOUNDER PROJECT
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              Live at campusspacee.com
-            </span>
-          </div>
-
           <div>
             <h3 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors">
               {project.title}
@@ -516,7 +497,7 @@ function FeaturedHeroCard({ project, onInspect }) {
               {project.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-full border border-border/80 bg-surface px-3 py-1 text-xs font-medium text-muted"
+                  className="bg-surface px-3 py-1 text-sm font-medium text-foreground"
                 >
                   {tag}
                 </span>
@@ -526,7 +507,7 @@ function FeaturedHeroCard({ project, onInspect }) {
             <div className="flex items-center gap-3">
               <button
                 onClick={onInspect}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:bg-primary/90 hover:scale-105 transition-all"
+                className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-light transition-colors"
               >
                 <BookOpen size={15} />
                 <span>Read Story & Thinking</span>
@@ -537,7 +518,7 @@ function FeaturedHeroCard({ project, onInspect }) {
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2.5 text-xs sm:text-sm font-semibold text-foreground hover:border-primary hover:text-primary transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-foreground hover:text-primary transition-colors"
                 >
                   <span>Visit Live</span>
                   <ExternalLink size={14} />
@@ -549,29 +530,31 @@ function FeaturedHeroCard({ project, onInspect }) {
 
         {/* Right Side: Visual Graphic Canvas */}
         <div className="lg:col-span-5 relative">
-          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-border/80 bg-gradient-to-br from-indigo-900/40 via-purple-900/30 to-slate-950 p-6 flex flex-col justify-between shadow-2xl">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.2),transparent_70%)]" />
-
-            <div className="relative z-10 flex items-center justify-between">
-              <span className="text-xs font-mono font-bold tracking-widest uppercase text-primary-light">
-                CAMPUSSPACEE.COM
-              </span>
-              <span className="text-xs font-mono text-muted">LIVE ENGINE</span>
+          <div className="campus-visual">
+            {project.image && (
+              <img
+                src={project.image}
+                alt={project.alt || `${project.title} preview`}
+                className="mb-5 w-full rounded-xl border border-border/60 object-cover aspect-[16/9]"
+              />
+            )}
+            <h4>CampusSpace</h4>
+            <p className="campus-visual-copy">
+              A campus marketplace organized around three everyday actions:
+            </p>
+            <div className="campus-visual-steps" aria-label="Browse, list, and message">
+              <span>Browse</span>
+              <span>List</span>
+              <span>Message</span>
             </div>
-
-            <div className="relative z-10 text-center py-6">
-              <span className="text-5xl sm:text-6xl font-black tracking-tighter text-foreground/20 select-none block">
-                CAMPUS
-              </span>
-              <span className="text-4xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-primary via-indigo-300 to-purple-400 bg-clip-text text-transparent block -mt-2">
-                SPACE
-              </span>
-            </div>
-
-            <div className="relative z-10 flex items-center justify-between text-[11px] font-mono text-muted-2 border-t border-white/10 pt-3">
-              <span>FOUNDER-LED</span>
-              <span>VERIFIED STUDENTS</span>
-            </div>
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="campus-visual-link"
+            >
+              Visit the live product <ExternalLink size={14} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
@@ -582,57 +565,42 @@ function FeaturedHeroCard({ project, onInspect }) {
 /**
  * Projects 02 & 03: Dual Column Showcase Card
  */
-function FeaturedDualCard({ project, indexLabel, onInspect }) {
+function FeaturedDualCard({ project, onInspect }) {
   return (
-    <div className="featured-bento-card group flex flex-col justify-between p-6 sm:p-8">
-      <div className="space-y-4">
-        <div className="flex items-center justify-between gap-2">
-          <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold tracking-wider uppercase text-primary">
-            {indexLabel}
-          </span>
-          <span className="text-xs font-semibold text-muted font-mono">
-            {project.category}
-          </span>
+    <article className="featured-bento-card group flex flex-col justify-between">
+      {project.image && (
+        <div className="featured-project-image">
+          <img
+            src={project.image}
+            alt={project.alt || `${project.title} project preview`}
+            loading="eager"
+          />
+        </div>
+      )}
+      <div className="featured-project-copy p-6 sm:p-8">
+        <div className="space-y-4">
+          <div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors">
+              {project.title}
+            </h3>
+            <p className="mt-2 text-sm sm:text-base text-muted font-normal leading-relaxed">
+              {project.description}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-2 pt-2">
+            {project.tags.slice(0, 3).map((tag) => (
+              <span key={tag} className="project-tag">{tag}</span>
+            ))}
+          </div>
         </div>
 
-        <div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors">
-            {project.title}
-          </h3>
-          <p className="mt-2 text-sm sm:text-base text-muted font-normal leading-relaxed">
-            {project.description}
-          </p>
-        </div>
-
-        {/* Highlights */}
-        <div className="space-y-2 pt-2">
-          {project.highlights.slice(0, 3).map((item, i) => (
-            <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-muted">
-              <CheckCircle2 size={15} className="text-primary shrink-0 mt-0.5" />
-              <span className="line-clamp-1">{item}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-6 pt-5 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
-          {project.tags.slice(0, 3).map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-border/80 bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-muted"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-4">
           <button
             onClick={onInspect}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-light transition-colors py-1 px-2"
+            className="project-text-link"
           >
-            <span>Story & Thinking</span>
+            <span>Project notes</span>
             <ArrowUpRight size={14} />
           </button>
 
@@ -655,123 +623,60 @@ function FeaturedDualCard({ project, indexLabel, onInspect }) {
               className="p-1.5 rounded-full text-muted hover:text-foreground hover:bg-surface-2 transition-colors"
               title="Live Demo"
             >
-              <ExternalLink size={16} />
-            </a>
+            <ExternalLink size={16} />
+          </a>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
 /**
  * Compact Project Card for the "Other Projects" Catalog
  */
-function ProjectCard({ project, index, onInspect }) {
-  const gradientClass = gradients[index % gradients.length];
-  const cardRef = useRef(null);
-  const [spotlight, setSpotlight] = useState({ x: 0, y: 0, visible: false });
-
-  const handleMouseMove = useCallback((event) => {
-    const card = cardRef.current;
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    setSpotlight({
-      x: event.clientX - rect.left,
-      y: event.clientY - rect.top,
-      visible: true,
-    });
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    setSpotlight((prev) => ({ ...prev, visible: false }));
-  }, []);
-
+function ProjectCard({ project, onInspect }) {
   return (
-    <article
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="glass-glow-card group relative overflow-hidden rounded-[1.75rem] border border-border/80 bg-surface/90 shadow-[0_12px_40px_rgba(15,23,42,0.06)] backdrop-blur-md flex flex-col h-full"
-    >
-      <div
-        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
-        style={{
-          opacity: spotlight.visible ? 1 : 0,
-          background: `radial-gradient(350px circle at ${spotlight.x}px ${spotlight.y}px, rgba(99, 102, 241, 0.18), transparent 60%)`,
-        }}
-      />
-
-      {/* Card Header Media */}
-      <div className="relative h-48 w-full overflow-hidden bg-surface-3">
+    <article className="project-card flex h-full flex-col">
+      <div className="project-card-media">
         {project.image ? (
           <img
             src={project.image}
             alt={project.alt || project.title}
-            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-            loading="lazy"
+            loading={project.isAutoSynced ? 'lazy' : 'eager'}
           />
         ) : (
-          <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${gradientClass} relative overflow-hidden`}>
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.1),transparent_70%)]" />
-            <span className="select-none text-3xl font-extrabold tracking-tighter text-foreground/15 sm:text-4xl group-hover:scale-110 transition-transform duration-500">
-              {project.title}
-            </span>
+          <div className="project-placeholder">
+            <span>{project.title}</span>
           </div>
         )}
-
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
-
-        <div className="absolute left-3.5 top-3.5 z-20 flex flex-wrap items-center gap-1.5">
-          <span className="rounded-full border border-white/20 bg-black/50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
-            {project.category}
-          </span>
-          {project.stars !== undefined && project.stars > 0 && (
-            <span className="flex items-center gap-1 rounded-full border border-amber-500/30 bg-black/50 px-2 py-0.5 text-xs font-semibold text-amber-300 backdrop-blur-md">
-              <Star size={11} className="fill-amber-300" />
-              {project.stars}
-            </span>
-          )}
-          {project.isAutoSynced && (
-            <span className="rounded-full border border-emerald-500/30 bg-black/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-400 backdrop-blur-md">
-              Live Repo
-            </span>
-          )}
-        </div>
-
-        <div className="absolute left-4 bottom-3 z-20">
-          <h3 className="text-xl font-bold tracking-tight text-white group-hover:text-primary-light transition-colors">
-            {project.title}
-          </h3>
-        </div>
       </div>
 
-      {/* Card Content Footer */}
-      <div className="p-5 flex flex-col justify-between flex-1 space-y-4">
-        <p className="text-xs sm:text-sm leading-relaxed text-muted line-clamp-2">
+      <div className="project-card-content">
+        <div className="project-card-heading">
+          <h3>{project.title}</h3>
+          <span>{project.category}</span>
+        </div>
+
+        <p className="project-card-description">
           {project.description}
         </p>
 
-        <div className="pt-2 flex items-center justify-between border-t border-border/60">
-          <div className="flex flex-wrap gap-1">
+        <div className="project-card-bottom">
+          <ul className="project-card-tags" aria-label={`${project.title} technologies`}>
             {project.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-border/80 bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted"
-              >
-                {tag}
-              </span>
+              <li key={tag}>{tag}</li>
             ))}
-          </div>
+          </ul>
 
-          <div className="flex items-center gap-2">
+          <div className="project-card-actions">
             <button
               type="button"
               onClick={onInspect}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-light transition-colors"
+              className="inline-flex items-center gap-1 font-semibold text-primary hover:text-primary-light transition-colors"
               aria-label={`View details for ${project.title}`}
             >
-              Details <ArrowUpRight size={13} />
+              Details <ArrowUpRight size={15} />
             </button>
 
             {project.demo && project.demo !== '#' && (
@@ -779,10 +684,10 @@ function ProjectCard({ project, index, onInspect }) {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1 rounded text-muted hover:text-foreground"
-                title="Live Demo"
+                className="project-card-icon-link"
+                aria-label={`Open ${project.title} live demo`}
               >
-                <ExternalLink size={13} />
+                <ExternalLink size={16} />
               </a>
             )}
             {project.github && (
@@ -790,10 +695,10 @@ function ProjectCard({ project, index, onInspect }) {
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1 rounded text-muted hover:text-foreground"
-                title="View Source on GitHub"
+                className="project-card-icon-link"
+                aria-label={`Open ${project.title} source on GitHub`}
               >
-                <Github size={13} />
+                <Github size={16} />
               </a>
             )}
           </div>

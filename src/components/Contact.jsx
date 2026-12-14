@@ -1,7 +1,7 @@
 import { motion as Motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Mail, MapPin, Phone, Copy, Check, Send, Sparkles } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+import { Mail, MapPin, Phone, Copy, Check, Send } from 'lucide-react';
+import { useState } from 'react';
 
 export default function Contact() {
   const [ref, inView] = useInView({
@@ -15,6 +15,7 @@ export default function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [errorMessage, setErrorMessage] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleChange = (event) => {
@@ -34,35 +35,48 @@ export default function Contact() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setIsSubmitting(true);
+    setSubmitStatus(null);
+    setErrorMessage('');
 
     try {
+      const data = new FormData();
+      data.append('name', formData.name);
+      data.append('email', formData.email);
+      data.append('message', formData.message);
+      data.append('_subject', `New message from portfolio: ${formData.name || 'Visitor'}`);
+      data.append('_template', 'table');
+      data.append('_captcha', 'false');
+
       const response = await fetch('https://formsubmit.co/ajax/rishirajnatj@gmail.com', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          _subject: 'New message from your portfolio',
-          _template: 'table',
-        }),
+        body: data,
       });
 
-      const data = await response.json();
-      if (data.success === 'true' || data.success === true) {
+      if (!response.ok) {
+        throw new Error(`Server returned status ${response.status}`);
+      }
+
+      const result = await response.json();
+      if (result.success === 'true' || result.success === true) {
         setSubmitStatus('success');
         setFormData({ name: '', email: '', message: '' });
       } else {
         setSubmitStatus('error');
+        if (result.message) {
+          setErrorMessage(result.message);
+        }
       }
     } catch {
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
-      setTimeout(() => setSubmitStatus(null), 5000);
+      setTimeout(() => {
+        setSubmitStatus(null);
+        setErrorMessage('');
+      }, 6000);
     }
   };
 
@@ -88,84 +102,13 @@ export default function Contact() {
     },
   ];
 
-  const spotlightRef = useRef(null);
-  const lastMousePos = useRef({ x: null, y: null });
-
-  const updateSpotlight = (clientX, clientY) => {
-    if (!spotlightRef.current) return;
-    const rect = spotlightRef.current.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-    spotlightRef.current.style.setProperty('--spotlight-x', `${x}px`);
-    spotlightRef.current.style.setProperty('--spotlight-y', `${y}px`);
-    spotlightRef.current.style.setProperty('--spotlight-opacity', '1');
-  };
-
-  const handleMouseMove = (e) => {
-    lastMousePos.current = { x: e.clientX, y: e.clientY };
-    updateSpotlight(e.clientX, e.clientY);
-  };
-
-  const handleMouseLeave = () => {
-    lastMousePos.current = { x: null, y: null };
-    if (spotlightRef.current) {
-      spotlightRef.current.style.setProperty('--spotlight-opacity', '0');
-    }
-  };
-
-  const handleTouchMove = (e) => {
-    if (!e.touches[0]) return;
-    const touch = e.touches[0];
-    lastMousePos.current = { x: touch.clientX, y: touch.clientY };
-    updateSpotlight(touch.clientX, touch.clientY);
-  };
-
-  const handleTouchEnd = () => {
-    lastMousePos.current = { x: null, y: null };
-    if (spotlightRef.current) {
-      spotlightRef.current.style.setProperty('--spotlight-opacity', '0');
-    }
-  };
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (lastMousePos.current.x !== null && lastMousePos.current.y !== null) {
-        updateSpotlight(lastMousePos.current.x, lastMousePos.current.y);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
     <section
       id="contact"
       ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      onTouchStart={handleTouchMove}
-      onTouchMove={handleTouchMove}
-      onTouchEnd={handleTouchEnd}
-      className="section-shell relative overflow-hidden bg-background"
+      className="section-shell bg-background"
     >
-      <div
-        className="absolute top-6 left-0 right-0 pointer-events-none select-none overflow-hidden"
-        aria-hidden="true"
-      >
-        {/* Base stroke outline */}
-        <span className="bg-text bg-text--light block text-center">CONTACT</span>
-
-        {/* Revealed full text on hover */}
-        <div
-          ref={spotlightRef}
-          className="bg-text-spotlight-mask absolute inset-0"
-        >
-          <span className="bg-text bg-text--full block text-center">CONTACT</span>
-        </div>
-      </div>
-
-      <div className="page-width relative z-10">
+      <div className="page-width">
         <Motion.div
           className="section-intro"
           initial={{ opacity: 0, y: 30 }}
@@ -173,8 +116,7 @@ export default function Contact() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <div>
-            <p className="section-kicker">Get in touch</p>
-            <h2 className="section-heading text-foreground">Let&apos;s talk about your web team.</h2>
+            <h2 className="section-heading text-foreground">Let&apos;s build something useful.</h2>
           </div>
           <p className="section-copy">
             I&apos;m open to web developer roles, internships, and product
@@ -182,22 +124,19 @@ export default function Contact() {
           </p>
         </Motion.div>
 
-        <div className="grid max-w-6xl overflow-hidden rounded-[2rem] sm:rounded-[2.25rem] border border-border/80 bg-surface/85 shadow-[0_20px_80px_rgba(15,23,42,0.12)] backdrop-blur-md lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="contact-layout grid max-w-6xl gap-10 lg:grid-cols-[0.92fr_1.08fr]">
           {/* Left Info Panel */}
           <Motion.div
-            className="bg-[linear-gradient(160deg,rgba(79,70,229,0.98),rgba(37,99,235,0.88))] p-6 sm:p-10 lg:p-12 text-primary-foreground flex flex-col justify-between"
+            className="contact-details flex flex-col justify-between"
             initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.28em] text-white backdrop-blur-md">
-                <Sparkles size={12} /> Open to Web Roles
-              </span>
-              <h3 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight">
-                Frontend, full-stack, and product teams.
+              <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
+                Open to roles and collaborations.
               </h3>
-              <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
+              <p className="mt-4 max-w-md text-base leading-relaxed text-muted">
                 I can contribute to responsive interfaces, practical APIs,
                 and the product details that connect them.
               </p>
@@ -210,25 +149,25 @@ export default function Contact() {
                 return (
                   <div
                     key={item.title}
-                    className="flex items-center justify-between gap-3 sm:gap-4 rounded-xl sm:rounded-[1.25rem] border border-white/15 bg-white/10 p-3.5 sm:p-4 backdrop-blur-md transition-all duration-300 hover:bg-white/15"
+                    className="contact-item flex items-center justify-between gap-3 sm:gap-4"
                   >
                     <div className="flex items-center gap-3 sm:gap-4 truncate">
-                      <div className="rounded-xl sm:rounded-2xl bg-white/15 p-2.5 sm:p-3 shrink-0">
-                        <Icon size={18} className="text-white" />
+                      <div className="shrink-0 text-muted">
+                        <Icon size={18} aria-hidden="true" />
                       </div>
                       <div className="truncate">
-                        <p className="text-[10px] uppercase tracking-[0.24em] text-white/60 font-semibold">
+                        <p className="text-sm text-muted-2">
                           {item.title}
                         </p>
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="mt-0.5 block text-xs sm:text-sm md:text-base font-semibold text-white hover:underline truncate"
+                            className="mt-0.5 block text-sm sm:text-base font-semibold text-foreground hover:text-primary truncate"
                           >
                             {item.value}
                           </a>
                         ) : (
-                          <p className="mt-0.5 text-xs sm:text-sm md:text-base font-semibold text-white truncate">
+                          <p className="mt-0.5 text-sm sm:text-base font-semibold text-foreground truncate">
                             {item.value}
                           </p>
                         )}
@@ -238,7 +177,7 @@ export default function Contact() {
                     {item.actionable && (
                       <button
                         onClick={handleCopyEmail}
-                        className="rounded-xl border border-white/20 bg-white/15 p-2 text-white hover:bg-white/25 transition-colors shrink-0 active:scale-95"
+                        className="rounded p-2 text-muted hover:bg-surface-3 hover:text-foreground transition-colors shrink-0 active:scale-95"
                         title="Copy email to clipboard"
                         aria-label="Copy email"
                       >
@@ -253,7 +192,7 @@ export default function Contact() {
 
           {/* Right Form Panel */}
           <Motion.div
-            className="bg-surface/95 p-6 sm:p-10 lg:p-12"
+            className="contact-form"
             initial={{ opacity: 0, x: 40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
@@ -262,7 +201,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-2 block text-xs font-semibold uppercase tracking-[0.24em] text-muted-2"
+                  className="mb-2 block text-sm font-semibold text-foreground"
                 >
                   Your Name
                 </label>
@@ -281,7 +220,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-2 block text-xs font-semibold uppercase tracking-[0.24em] text-muted-2"
+                  className="mb-2 block text-sm font-semibold text-foreground"
                 >
                   Your Email
                 </label>
@@ -300,7 +239,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-2 block text-xs font-semibold uppercase tracking-[0.24em] text-muted-2"
+                  className="mb-2 block text-sm font-semibold text-foreground"
                 >
                   Message
                 </label>
@@ -318,7 +257,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="btn-slide-fill w-full rounded-full bg-primary px-6 py-4 font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60 flex items-center justify-center gap-2"
+                className="btn-slide-fill w-full rounded bg-primary px-6 py-4 font-semibold text-primary-foreground transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 flex items-center justify-center gap-2"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
@@ -369,12 +308,15 @@ export default function Contact() {
                   role="alert"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-600 dark:text-rose-400 font-medium"
+                  className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-600 dark:text-rose-400 font-medium space-y-1"
                 >
-                  The form could not send your message. Please{' '}
-                  <a className="underline" href="mailto:rishirajnatj@gmail.com">
-                    email me directly
-                  </a>.
+                  <p>{errorMessage || 'The form could not send your message.'}</p>
+                  <p>
+                    Please{' '}
+                    <a className="underline font-semibold" href="mailto:rishirajnatj@gmail.com">
+                      email me directly at rishirajnatj@gmail.com
+                    </a>.
+                  </p>
                 </Motion.div>
               )}
             </form>

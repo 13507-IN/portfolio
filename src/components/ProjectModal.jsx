@@ -92,9 +92,6 @@ export default function ProjectModal({ project, onClose }) {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Pause Lenis while modal is open so inner container scrolls natively
-    window.__lenis?.stop();
-
     closeButtonRef.current?.focus();
 
     const handleEscape = (event) => {
@@ -104,7 +101,6 @@ export default function ProjectModal({ project, onClose }) {
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.__lenis?.start();
       window.removeEventListener('keydown', handleEscape);
     };
   }, [project, onClose]);

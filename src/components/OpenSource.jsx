@@ -1,17 +1,8 @@
 import { useState } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
-import {
-  Github,
-  ExternalLink,
-  GitPullRequest,
-  GitMerge,
-  Code2,
-  Terminal,
-  CheckCircle2,
-  Sparkles,
-} from 'lucide-react';
+import { ExternalLink, Github } from 'lucide-react';
 
-const categories = ['All', 'Merged PRs', 'Libraries & Tools'];
+const categories = ['All', 'Merged PRs', 'Community', 'Libraries & Tools'];
 
 const contributions = [
   {
@@ -19,8 +10,6 @@ const contributions = [
     title: 'lingdojo / kana-dojo',
     type: 'Merged PR',
     category: 'Merged PRs',
-    badgeClass: 'border-purple-500/30 bg-purple-500/10 text-purple-400',
-    icon: GitMerge,
     description:
       'Submitted merged pull request #31809 enhancing user interface rendering and state persistence on the interactive Japanese kana learning platform.',
     prNumber: '#31809',
@@ -35,8 +24,6 @@ const contributions = [
     title: '13507-IN / Rishiraj-Auth',
     type: 'Library & Tool',
     category: 'Libraries & Tools',
-    badgeClass: 'border-primary/30 bg-primary/10 text-primary',
-    icon: Terminal,
     description:
       'A production-grade, zero-vendor-lockin authentication engine featuring multi-tier RBAC, dual-token access/refresh rotation, and native Google OAuth middleware.',
     role: 'Creator & Maintainer',
@@ -50,8 +37,6 @@ const contributions = [
     title: '13507-IN / Clip',
     type: 'Library & Tool',
     category: 'Libraries & Tools',
-    badgeClass: 'border-amber-500/30 bg-amber-500/10 text-amber-400',
-    icon: Code2,
     description:
       'High-performance systems microservice in Rust with Axum and SQLx. Achieves sub-2ms redirect resolution and analytics tracking with in-memory caching.',
     role: 'Creator & Maintainer',
@@ -65,8 +50,6 @@ const contributions = [
     title: '13507-IN / FitAura',
     type: 'Library & Tool',
     category: 'Libraries & Tools',
-    badgeClass: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
-    icon: Sparkles,
     description:
       'Open-source AI-assisted styling and grooming recommendation engine with Next.js and Google Gemini API structured JSON inference.',
     role: 'Creator & Maintainer',
@@ -80,8 +63,6 @@ const contributions = [
     title: '13507-IN / GoWavy',
     type: 'Library & Tool',
     category: 'Libraries & Tools',
-    badgeClass: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-400',
-    icon: Code2,
     description:
       'Lightweight SVG wave shape and dynamic fluid gradient generator built for modern web interfaces and frontend developers.',
     role: 'Creator & Maintainer',
@@ -93,10 +74,8 @@ const contributions = [
   {
     id: 'yew',
     title: 'yewstack / yew',
-    type: 'Community PR',
-    category: 'Merged PRs',
-    badgeClass: 'border-blue-500/30 bg-blue-500/10 text-blue-400',
-    icon: GitPullRequest,
+    type: 'Community contribution',
+    category: 'Community',
     description:
       'Participated in community discussions and issue tracking for Yew, the modern Rust framework for compiling multi-threaded web applications using WebAssembly.',
     role: 'Contributor & Triage',
@@ -119,23 +98,23 @@ export default function OpenSource() {
     <section id="opensource" className="section-shell relative overflow-hidden bg-surface-2/50">
       <div className="page-width mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <p className="section-kicker">Open Source</p>
           <h2 className="section-heading text-foreground">
-            Building in public & contributing to the ecosystem.
+            Open-source work.
           </h2>
+          <p className="section-copy mt-3">
+            My work includes a merged contribution, community triage, and tools I build and maintain.
+          </p>
         </div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-surface/80 p-1.5 backdrop-blur-md">
+        <div className="open-source-filters" role="group" aria-label="Filter open-source work">
           {categories.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                activeCategory === cat
-                  ? 'bg-primary text-primary-foreground shadow-md'
-                  : 'text-muted hover:text-foreground'
-              }`}
+              className={`open-source-filter${activeCategory === cat ? ' is-active' : ''}`}
+              aria-pressed={activeCategory === cat}
             >
               {cat}
             </button>
@@ -144,102 +123,58 @@ export default function OpenSource() {
       </div>
 
       <div className="page-width">
-        <Motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence>
-            {filteredContributions.map((item, index) => {
-              const IconComponent = item.icon;
+        <Motion.div layout className="open-source-list" aria-live="polite">
+          <AnimatePresence initial={false}>
+            {filteredContributions.map((item, index) => (
+              <Motion.article
+                key={item.id}
+                layout
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, delay: index * 0.025 }}
+                className="open-source-entry"
+              >
+                <div className="open-source-meta">
+                  <p>{item.type}{item.prNumber ? ` · ${item.prNumber}` : ''}</p>
+                  <p>{item.role}</p>
+                </div>
 
-              return (
-                <Motion.div
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35, delay: index * 0.05 }}
-                  className="glass-glow-card group flex flex-col justify-between rounded-[1.75rem] border border-border/80 bg-surface/85 p-6 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg"
+                <div className="open-source-copy">
+                  <a href={item.github} target="_blank" rel="noopener noreferrer">
+                    {item.title}
+                    <ExternalLink size={15} aria-hidden="true" />
+                  </a>
+                  <p>{item.description}</p>
+                  <ul aria-label={`${item.title} technologies`}>
+                    {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                </div>
+
+                <a
+                  href={item.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="open-source-link"
                 >
-                  <div>
-                    {/* Top Header Row */}
-                    <div className="flex items-center justify-between gap-2 mb-3.5">
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${item.badgeClass}`}
-                      >
-                        <IconComponent size={12} /> {item.type}
-                      </span>
-
-                      <span className="text-[11px] font-mono text-muted-2 flex items-center gap-1">
-                        <CheckCircle2 size={12} className="text-emerald-400" />
-                        {item.highlight}
-                      </span>
-                    </div>
-
-                    {/* Repo Title */}
-                    <a
-                      href={item.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/title flex items-center justify-between gap-2 text-base sm:text-lg font-bold tracking-tight text-foreground transition-colors hover:text-primary mb-2.5"
-                    >
-                      <span className="flex items-center gap-2 truncate">
-                        <Github size={17} className="text-primary shrink-0" />
-                        <span className="truncate">{item.title}</span>
-                      </span>
-                      <ExternalLink
-                        size={15}
-                        className="text-muted-2 shrink-0 transition-transform group-hover/title:translate-x-0.5 group-hover/title:-translate-y-0.5 group-hover/title:text-primary"
-                      />
-                    </a>
-
-                    {/* Description */}
-                    <p className="text-xs sm:text-sm text-muted leading-relaxed mb-4">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div>
-                    {/* Tech Stack Tags */}
-                    <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border/60 mb-3.5">
-                      {item.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-lg bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-muted"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Footer Row */}
-                    <div className="flex items-center justify-between pt-1 text-xs">
-                      <span className="text-muted-2 font-medium">Role: {item.role}</span>
-                      <a
-                        href={item.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-                      >
-                        Repository <ExternalLink size={12} />
-                      </a>
-                    </div>
-                  </div>
-                </Motion.div>
-              );
-            })}
+                  View repository <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              </Motion.article>
+            ))}
           </AnimatePresence>
         </Motion.div>
 
         {/* GitHub Callout Footer */}
-        <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 rounded-3xl border border-border/80 bg-surface/70 p-5 sm:p-6 backdrop-blur-md">
+        <div className="open-source-callout">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-border bg-surface-2 text-foreground shrink-0">
+            <div className="open-source-callout-icon">
               <Github size={22} />
             </div>
             <div>
-              <p className="text-sm font-bold text-foreground">
+              <p className="text-base font-bold text-foreground">
                 More open-source repositories and experimental code
               </p>
-              <p className="text-xs text-muted-2">
+              <p className="mt-1 text-sm text-muted">
                 Explore full commit history, branches, and community PRs on GitHub.
               </p>
             </div>
@@ -249,9 +184,9 @@ export default function OpenSource() {
             href="https://github.com/13507-IN"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-slide-fill inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 hover:shadow-primary/40 transition-all hover:-translate-y-0.5 shrink-0 w-full sm:w-auto"
+            className="open-source-profile-link"
           >
-            <Github size={15} /> Visit GitHub Profile
+            <Github size={17} aria-hidden="true" /> Visit GitHub profile
           </a>
         </div>
       </div>

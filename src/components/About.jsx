@@ -1,24 +1,20 @@
 import { motion as Motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Code2, Rocket, GraduationCap } from 'lucide-react';
 
 const highlights = [
   {
-    icon: GraduationCap,
     title: 'Education',
     line1: 'B.Tech in ECE (2024 - 2028)',
     line2: 'Techno India Salt Lake, Kolkata',
     line3: 'Engineering foundation with hands-on software projects',
   },
   {
-    icon: Code2,
     title: 'Web development',
     line1: 'Frontend interfaces & backend APIs',
     line2: 'React, Next.js, Node.js, Express, PHP',
     line3: 'Public code and live products in selected work',
   },
   {
-    icon: Rocket,
     title: 'Product work',
     line1: 'Founder of CampusSpace',
     line2: 'Student marketplace for campus communities',
@@ -36,60 +32,29 @@ export default function About() {
     <section
       id="about"
       ref={ref}
-      className="section-shell relative overflow-hidden bg-gradient-to-b from-background via-surface-2 via-25% to-background"
+      className="section-shell bg-background"
     >
-      {/* Top Transition Blend from Hero (Level 1 -> Level 2) */}
-      <div
-        className="absolute inset-x-0 top-0 h-48 sm:h-64 bg-gradient-to-b from-background via-background/70 to-transparent pointer-events-none z-0"
-        aria-hidden="true"
-      />
-
-      {/* Background Watermark */}
-      <div
-        className="absolute top-6 left-0 right-0 pointer-events-none select-none overflow-hidden text-center z-0"
-        aria-hidden="true"
-      >
-        <span
-          className="bg-text bg-text--light block"
-          style={{
-            WebkitTextStrokeColor: 'rgba(99, 102, 241, 0.08)',
-            color: 'transparent',
-          }}
-        >
-          ABOUT
-        </span>
-      </div>
-
-      {/* Bottom Transition Blend to Projects (Level 2 -> Level 1) */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-48 sm:h-64 bg-gradient-to-t from-background via-background/70 to-transparent pointer-events-none z-0"
-        aria-hidden="true"
-      />
-
-      <div className="page-width relative z-10">
+      <div className="page-width">
         <Motion.div
           className="mb-12 sm:mb-16 max-w-3xl"
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="flex items-center gap-2 mb-3">
-            <span className="section-kicker m-0">About Me</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-          </div>
           <h2 className="section-heading text-foreground mb-4">
-            I turn ideas into working web products.
+            I turn ideas into useful products.
           </h2>
           <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl">
-            I work across the interface and the API, with a focus on clear user
-            flows, responsive design, and features people can actually use.
+            I enjoy the full path from a user problem to a working product:
+            shaping a clear flow, building its interface, and designing the
+            API and data model behind it.
           </p>
         </Motion.div>
 
         <div className="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Main About Copy Card */}
           <Motion.div
-            className="rounded-[2rem] border border-border/80 bg-surface/85 p-7 shadow-[0_18px_60px_rgba(15,23,42,0.08)] backdrop-blur-sm sm:p-8 space-y-5"
+            className="about-copy space-y-5"
             initial={{ opacity: 0, y: 34 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
@@ -116,27 +81,19 @@ export default function About() {
               </p>
             </div>
 
-            <div className="pt-2 flex flex-wrap gap-2.5">
-              {['Responsive UI', 'API Development', 'Product Thinking', 'Problem Solving'].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary"
-                >
-                  {item}
-                </span>
-              ))}
+            <div className="about-practice">
+              <span>Responsive interfaces</span>
+              <span>API development</span>
+              <span>Product thinking</span>
             </div>
           </Motion.div>
 
           {/* Highlights & Milestones Cards */}
           <div className="grid gap-5">
-            {highlights.map((item, index) => {
-              const Icon = item.icon;
-
-              return (
+            {highlights.map((item, index) => (
                 <Motion.div
                   key={item.title}
-                  className="glass-glow-card group rounded-[1.75rem] border border-border/80 bg-surface/88 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-primary/30"
+                  className="about-fact"
                   initial={{ opacity: 0, x: 34 }}
                   animate={inView ? { opacity: 1, x: 0 } : {}}
                   transition={{
@@ -145,24 +102,16 @@ export default function About() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="rounded-2xl border border-primary/20 bg-primary/10 p-3.5 text-primary shrink-0 group-hover:scale-110 transition-transform">
-                      <Icon size={22} />
+                  <h3 className="text-lg font-semibold text-foreground">
+                    {item.title}
+                  </h3>
+                  <div className="mt-2 space-y-1 text-sm leading-6 text-muted">
+                    <p className="font-medium text-foreground">{item.line1}</p>
+                    <p>{item.line2}</p>
+                    <p className="text-muted-2">{item.line3}</p>
                     </div>
-                    <div>
-                      <h3 className="text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {item.title}
-                      </h3>
-                      <div className="mt-2 space-y-1 text-sm leading-6 text-muted-2">
-                        <p className="font-semibold text-foreground/90">{item.line1}</p>
-                        <p>{item.line2}</p>
-                        <p className="text-xs text-primary font-medium mt-1">{item.line3}</p>
-                      </div>
-                    </div>
-                  </div>
                 </Motion.div>
-              );
-            })}
+            ))}
           </div>
         </div>
       </div>

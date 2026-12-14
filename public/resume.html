@@ -3,32 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Résumé of Rishiraj Debnath, full-stack web developer and Electronics & Communication Engineering student in Kolkata.">
   <title>Rishiraj Debnath — Résumé</title>
   <style>
-    @page { size: A4; margin: 15mm 17mm; }
+    @page { size: A4; margin: 13mm 15mm; }
     * { box-sizing: border-box; }
-    body { max-width: 800px; margin: 0 auto; padding: 32px; color: #162033; font: 13px/1.42 Arial, Helvetica, sans-serif; }
+    html { background: #eef2f7; }
+    body {
+      max-width: 900px;
+      margin: 32px auto;
+      padding: 40px 48px;
+      color: #172033;
+      background: #fff;
+      font: 14px/1.48 Arial, Helvetica, sans-serif;
+    }
     h1, h2, h3, p { margin: 0; }
-    h1 { font-size: 28px; letter-spacing: -.02em; }
-    .role { margin-top: 3px; color: #4f46e5; font-size: 16px; font-weight: 700; }
-    .contact { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 9px; font-size: 11px; }
-    a { color: #3746a6; text-decoration: none; }
+    a { color: #254c83; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    section { margin-top: 20px; }
-    h2 { border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; color: #293783; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-    .summary { margin-top: 8px; }
-    .entry { margin-top: 12px; break-inside: avoid; }
-    .entry-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-    h3 { font-size: 14px; }
-    .stack { color: #475569; font-size: 11px; }
-    ul { margin: 5px 0 0; padding-left: 18px; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: -12px 0 28px;
+      font-size: 13px;
+    }
+    .toolbar a:last-child {
+      padding: 9px 13px;
+      color: #fff;
+      background: #173b68;
+      font-weight: 700;
+    }
+    h1 { font-size: 32px; line-height: 1.08; letter-spacing: -.035em; }
+    .role { margin-top: 5px; color: #315b8a; font-size: 17px; font-weight: 700; }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 16px;
+      margin-top: 13px;
+      font-size: 12px;
+    }
+    .contact a { overflow-wrap: anywhere; }
+    section { margin-top: 22px; }
+    h2 {
+      padding-bottom: 5px;
+      color: #173b68;
+      border-bottom: 1px solid #c8d3e1;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .summary { margin-top: 9px; }
+    .entry { margin-top: 13px; break-inside: avoid; }
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    h3 { font-size: 15px; }
+    .project-link { flex: 0 0 auto; font-size: 12px; }
+    .stack { margin-top: 2px; color: #536176; font-size: 12px; }
+    ul { margin: 5px 0 0; padding-left: 19px; }
     li { margin: 2px 0; }
-    .skills { margin-top: 8px; }
-    .skills p + p { margin-top: 3px; }
-    @media print { body { max-width: none; padding: 0; } a { color: #162033; } }
+    .skills { margin-top: 9px; }
+    .skills p + p { margin-top: 4px; }
+    .education { margin-top: 9px; }
+    .education .entry-head { flex-wrap: wrap; }
+    @media (max-width: 640px) {
+      body { margin: 0; padding: 28px 20px; }
+      .toolbar { margin: 0 0 28px; }
+      .entry-head { align-items: flex-start; flex-direction: column; gap: 2px; }
+      .project-link { flex-basis: auto; }
+    }
+    @media print {
+      html, body { background: #fff; }
+      body { max-width: none; margin: 0; padding: 0; font-size: 10.5pt; }
+      .toolbar { display: none; }
+      a { color: #172033; }
+      section { margin-top: 17px; }
+      .entry { margin-top: 10px; }
+      h2 { border-bottom-color: #aeb9c8; }
+    }
   </style>
 </head>
 <body>
+  <nav class="toolbar" aria-label="Résumé actions">
+    <a href="/">← Back to portfolio</a>
+    <a href="/resume.pdf" download="Rishiraj-Debnath-Resume.pdf">Download PDF</a>
+  </nav>
+
   <header>
     <h1>Rishiraj Debnath</h1>
     <p class="role">Full-Stack Web Developer</p>
@@ -42,48 +104,60 @@
     </div>
   </header>
 
-  <section>
-    <h2>Profile</h2>
-    <p class="summary">Web developer building responsive React interfaces and practical backend services. Founded CampusSpace, a live student marketplace, and created web projects spanning browser-based design tools, AI-assisted workflows, and authentication APIs. Currently pursuing a B.Tech in Electronics &amp; Communication Engineering.</p>
+  <section aria-labelledby="profile-heading">
+    <h2 id="profile-heading">Profile</h2>
+    <p class="summary">Full-stack web developer and Electronics &amp; Communication Engineering student building responsive React interfaces and practical backend services. Founded CampusSpace and developed projects in browser-based design, AI-assisted analysis, and authentication APIs.</p>
   </section>
 
-  <section>
-    <h2>Selected Work</h2>
-    <div class="entry">
-      <div class="entry-head"><h3>CampusSpace — Founder &amp; Developer</h3><a href="https://campusspacee.com/">campusspacee.com</a></div>
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Selected Projects</h2>
+    <article class="entry">
+      <div class="entry-head">
+        <h3>CampusSpace — Founder &amp; Developer</h3>
+        <a class="project-link" href="https://campusspacee.com/">campusspacee.com</a>
+      </div>
       <ul>
-        <li>Built a campus marketplace experience for student listings, direct messaging, and events.</li>
-        <li>Developed a product centered on student profiles and campus community interactions.</li>
+        <li>Founded and built a student marketplace for campus listings, student profiles, direct messaging, and events.</li>
+        <li>Designed the product around student-to-student discovery and campus community interactions.</li>
       </ul>
-    </div>
-    <div class="entry">
-      <div class="entry-head"><h3>Funfy — Sticker Design Studio</h3><a href="https://github.com/13507-IN/Funfy">Source code</a></div>
-      <p class="stack">Next.js · TypeScript · Fabric.js</p>
+    </article>
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Funfy — Sticker Design Studio</h3>
+        <a class="project-link" href="https://github.com/13507-IN/Funfy">Source code</a>
+      </div>
+      <p class="stack">Next.js, TypeScript, Fabric.js, IndexedDB</p>
       <ul>
-        <li>Built a responsive storefront and browser editor for uploaded artwork, text, shapes, layers, and PNG export.</li>
-        <li>Added a local cart persisted with IndexedDB and a localStorage fallback.</li>
+        <li>Built a browser editor for uploaded artwork, text, shapes, layers, and PNG export.</li>
+        <li>Persisted local cart data with IndexedDB and a localStorage fallback.</li>
       </ul>
-    </div>
-    <div class="entry">
-      <div class="entry-head"><h3>InceptIQ — Startup Idea Validator</h3><a href="https://github.com/13507-IN/InceptIQ">Source code</a></div>
-      <p class="stack">React · Node.js · Express · Gemini API</p>
+    </article>
+    <article class="entry">
+      <div class="entry-head">
+        <h3>InceptIQ — Startup Idea Validator</h3>
+        <a class="project-link" href="https://github.com/13507-IN/InceptIQ">Source code</a>
+      </div>
+      <p class="stack">React, Node.js, Express, Gemini API</p>
       <ul>
         <li>Built an idea-analysis workflow covering originality, competition, market viability, risks, and next steps.</li>
         <li>Presented results with charts and downloadable PDF reports.</li>
       </ul>
-    </div>
-    <div class="entry">
-      <div class="entry-head"><h3>Rishiraj Auth — Authentication API</h3><a href="https://github.com/13507-IN/Rishiraj-Auth">Source code</a></div>
-      <p class="stack">Node.js · Express · Prisma · PostgreSQL · Redis</p>
+    </article>
+    <article class="entry">
+      <div class="entry-head">
+        <h3>Rishiraj Auth — Authentication API</h3>
+        <a class="project-link" href="https://github.com/13507-IN/Rishiraj-Auth">Source code</a>
+      </div>
+      <p class="stack">Node.js, Express, Prisma, PostgreSQL, Redis</p>
       <ul>
-        <li>Implemented registration, login, JWT refresh, email verification, password reset, and Google OAuth endpoints.</li>
-        <li>Added role-based access, tenant-aware API keys, and documented setup and routes.</li>
+        <li>Implemented registration, login, JWT refresh, email verification, password reset, and Google OAuth.</li>
+        <li>Added role-based access, tenant-aware API keys, and API setup and route documentation.</li>
       </ul>
-    </div>
+    </article>
   </section>
 
-  <section>
-    <h2>Technical Skills</h2>
+  <section aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Technical Skills</h2>
     <div class="skills">
       <p><strong>Frontend:</strong> HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS</p>
       <p><strong>Backend:</strong> Node.js, Express, Python, PHP, REST APIs, authentication</p>
@@ -91,10 +165,15 @@
     </div>
   </section>
 
-  <section>
-    <h2>Education</h2>
-    <div class="entry-head" style="margin-top:8px"><h3>B.Tech, Electronics &amp; Communication Engineering</h3><span>2024–2028</span></div>
-    <p>Techno India Salt Lake, Kolkata</p>
+  <section aria-labelledby="education-heading">
+    <h2 id="education-heading">Education</h2>
+    <div class="education">
+      <div class="entry-head">
+        <h3>B.Tech, Electronics &amp; Communication Engineering</h3>
+        <span>2024-2028</span>
+      </div>
+      <p>Techno India Salt Lake, Kolkata</p>
+    </div>
   </section>
 </body>
 </html>

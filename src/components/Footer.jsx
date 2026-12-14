@@ -39,24 +39,13 @@ const footerLinks = [
 ];
 
 export default function Footer({ onOpenCommandPalette }) {
-  const marqueeText = 'RISHIRAJ DEBNATH • DEVELOPER • ENGINEER • CREATOR • ';
-
   return (
-    <footer className="relative overflow-hidden bg-surface-2 border-t border-border/80">
-      <div className="py-4 overflow-hidden border-b border-border/60">
-        <div className="marquee-track flex whitespace-nowrap">
-          {[...Array(4)].map((_, index) => (
-            <span
-              key={index}
-              className="mx-4 select-none text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tighter text-foreground/5"
-            >
-              {marqueeText}
-            </span>
-          ))}
-        </div>
+    <footer className="relative overflow-hidden bg-surface-2">
+      <div className="page-width pt-12">
+        <p className="footer-signoff">Rishiraj Debnath</p>
       </div>
 
-      <div className="page-width py-12">
+      <div className="page-width py-8">
         <div className="grid gap-10 md:grid-cols-3">
           <div className="space-y-3">
             <a
@@ -82,7 +71,7 @@ export default function Footer({ onOpenCommandPalette }) {
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-2">
+            <h4 className="text-base font-semibold text-foreground">
               Navigation
             </h4>
             <ul className="space-y-2">
@@ -100,7 +89,7 @@ export default function Footer({ onOpenCommandPalette }) {
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-2">
+            <h4 className="text-base font-semibold text-foreground">
               Reach Out
             </h4>
             <a
@@ -110,18 +99,24 @@ export default function Footer({ onOpenCommandPalette }) {
               rishirajnatj@gmail.com
             </a>
             <a
+              href="/resume.html"
+              className="block text-sm font-medium text-muted transition-colors duration-300 hover:text-primary"
+            >
+              View résumé
+            </a>
+            <a
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="block text-sm font-medium text-muted transition-colors duration-300 hover:text-primary"
             >
-              View résumé PDF
+              Download résumé PDF
             </a>
             <p className="text-sm text-muted-2">Kolkata, West Bengal, India</p>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-border/80 pt-8">
+        <div className="mt-10 pt-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-muted-2">
               © {new Date().getFullYear()} Rishiraj Debnath. Crafted with React & Tailwind.
