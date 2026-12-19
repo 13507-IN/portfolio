@@ -181,8 +181,32 @@
   color: color-mix(in srgb, var(--color-foreground) 32%, transparent);
 }
 
-section[id] {
+section[id],
+.home-page {
   scroll-margin-top: 5.5rem;
+}
+
+@media (min-width: 64rem) and (min-height: 48rem) and (prefers-reduced-motion: no-preference) {
+  @supports (overflow: clip) {
+    body:has(.home-page) {
+      overflow-x: clip;
+    }
+
+    .home-page > .hero-shell {
+      position: sticky;
+      top: 4.75rem;
+    }
+
+    .home-page > .hero-shell:has(:focus-visible) {
+      position: relative;
+      top: auto;
+    }
+
+    .home-sections {
+      position: relative;
+      background: var(--color-background);
+    }
+  }
 }
 
 .site-header {
@@ -380,6 +404,53 @@ section[id] {
   outline-offset: 2px;
 }
 
+.hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 31rem;
+  margin-top: 0.5rem;
+}
+
+.hero-highlights a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  color: var(--color-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.hero-highlights a svg {
+  flex: none;
+  align-self: center;
+  color: var(--color-primary);
+}
+
+.hero-highlights .hero-highlight-label {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.25rem;
+  color: var(--color-muted);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero-highlights a:hover,
+.writing-entry h3 a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero-highlights a:focus-visible,
+.writing-entry a:focus-visible,
+.writing-profile-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
 .hero-visual {
   max-width: 20rem;
 }
@@ -558,6 +629,10 @@ section[id] {
   .hero-projects {
     margin-block-start: 0.625rem;
   }
+
+  .hero-highlights {
+    margin-top: 0.25rem;
+  }
 }
 
 /* Shared surfaces stay quiet so project media leads. */
@@ -711,22 +786,66 @@ section[id] {
 
 .about-copy {
   max-width: 42rem;
-  padding-right: clamp(0rem, 3vw, 2rem);
 }
 
-.about-practice {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 1.25rem;
-  padding-top: 0.25rem;
+.about-contact {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.about-contact:hover {
+  color: var(--color-primary-light);
+}
+
+.about-contact:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.about-facts {
+  display: grid;
+  gap: 1.75rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--color-surface);
+}
+
+.writing-list {
+  background: var(--color-surface);
+}
+
+.writing-entry {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding: clamp(1rem, 2vw, 2rem);
+}
+
+.writing-entry:nth-child(even) {
+  background: var(--color-surface-2);
+}
+
+.writing-entry h3 svg {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--color-primary);
+}
+
+.writing-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   color: var(--color-primary);
   font-size: 0.875rem;
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.about-fact {
-  padding: 1.25rem 1.5rem;
-  background: var(--color-surface);
+@media (min-width: 768px) {
+  .writing-entry {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  }
 }
 
 .project-card {

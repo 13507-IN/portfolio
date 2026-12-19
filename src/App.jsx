@@ -6,6 +6,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
 import OpenSource from './components/OpenSource';
+import Writing from './components/Writing';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -22,13 +23,16 @@ function MainLayout({ onOpenCommandPalette, theme, setTheme }) {
         theme={theme}
         setTheme={setTheme}
       />
-      <main>
+      <main id="hero" className="home-page">
         <Hero />
-        <About />
-        <Projects />
-        <OpenSource />
-        <Skills />
-        <Contact />
+        <div className="home-sections">
+          <About />
+          <Projects />
+          <Writing />
+          <OpenSource />
+          <Skills />
+          <Contact />
+        </div>
       </main>
       <Footer onOpenCommandPalette={onOpenCommandPalette} />
     </>

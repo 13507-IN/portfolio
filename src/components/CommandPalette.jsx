@@ -18,6 +18,7 @@ import {
   Sparkles,
   Server,
   FileText,
+  BookOpen,
   GitPullRequest,
 } from 'lucide-react';
 
@@ -65,6 +66,16 @@ export default function CommandPalette({ isOpen, onClose, onToggleTheme, theme }
       icon: FolderGit2,
       action: () => {
         window.location.hash = '#projects';
+        onClose();
+      },
+    },
+    {
+      id: 'nav-writing',
+      category: 'Navigation',
+      label: 'Read Technical Write-ups',
+      icon: BookOpen,
+      action: () => {
+        window.location.hash = '#writing';
         onClose();
       },
     },
