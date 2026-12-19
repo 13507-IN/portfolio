@@ -5,7 +5,7 @@ import SpotlightSection from './SpotlightSection';
 export default function Hero() {
   return (
     <SpotlightSection id="hero" label="RISHIRAJ" className="hero-shell flex items-center">
-      <div className="hero-grid page-width relative z-10 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <div className="hero-grid page-width relative z-10 grid items-start gap-10 lg:gap-16">
         <div className="hero-copy">
           <h1 className="hero-title text-foreground">
             I build useful web products.
@@ -26,7 +26,7 @@ export default function Hero() {
             <span className="hero-detail-item">Open to opportunities</span>
           </p>
 
-          <div className="hero-actions mt-7 grid grid-cols-2 gap-3">
+          <div className="hero-actions mt-7 grid max-w-xl grid-cols-2 gap-3">
             <a href="#projects" className="hero-action hero-action--primary">
               Explore projects
               <ArrowDownRight size={17} aria-hidden="true" />
@@ -38,7 +38,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <figure className="hero-visual relative mx-auto w-full">
+        <figure className="hero-visual relative w-full">
           <img
             src={myimage}
             alt="Portrait of Rishiraj Debnath"

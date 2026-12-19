@@ -26,7 +26,7 @@ export default function Header({ onOpenCommandPalette, theme, setTheme }) {
 
   return (
     <header className="site-header">
-      <div className="site-header-inner">
+      <div className="site-header-inner page-width">
         <a href="#hero" className="site-wordmark" onClick={closeMobileMenu}>
           Rishiraj<span>.dev</span>
         </a>
@@ -81,7 +81,7 @@ export default function Header({ onOpenCommandPalette, theme, setTheme }) {
       <AnimatePresence>
         {mobileMenuOpen && (
           <Motion.nav
-            className="mobile-nav-panel"
+            className="mobile-nav-panel page-width"
             aria-label="Mobile navigation"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
