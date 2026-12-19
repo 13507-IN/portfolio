@@ -1,4 +1,4 @@
-import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent, useReducedMotion } from 'framer-motion';
 import {
   ExternalLink,
   Github,
@@ -13,7 +13,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { fetchGitHubProjects } from '../services/githubService';
 
 import ToDoImage from '../assets/taskmaster.png';
@@ -29,7 +29,7 @@ import SpotlightSection from './SpotlightSection';
 
 const categories = ['All', 'Full Stack', 'Frontend', 'Backend'];
 // eslint-disable-next-line react-refresh/only-export-components
-export const FEATURED_IDS = ['campuskart', 'stepclaim', 'funfy', 'scholarcatalyst'];
+export const FEATURED_IDS = ['campuskart', 'stepclaim', 'funfy', 'inceptiq'];
 
 // Shared with the backend showcase route.
 // eslint-disable-next-line react-refresh/only-export-components
@@ -327,7 +327,7 @@ export default function Projects() {
     : filteredOtherProjects.slice(0, 6);
 
   return (
-    <SpotlightSection id="projects" label="PROJECTS" className="section-shell overflow-hidden bg-background">
+    <SpotlightSection id="projects" label="PROJECTS" className="section-shell overflow-x-clip bg-background">
       <div className="page-width mb-14 sm:mb-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
@@ -340,7 +340,14 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="space-y-6">
+        {/* Mobile-only sticky horizontal scroll for the 4 featured projects */}
+        <MobileFeaturedCarousel
+          projects={featuredProjects}
+          onInspect={(project) => setSelectedProject(project)}
+        />
+
+        {/* Tablet & Desktop layout */}
+        <div className="hidden md:block space-y-6">
           {/* Card 01: CampusSpace (Full-width Hero Card) */}
           {featuredProjects[0] && (
             <FeaturedHeroCard
@@ -572,9 +579,87 @@ function FeaturedHeroCard({ project, onInspect }) {
   );
 }
 
+function MobileFeaturedCarousel({ projects: items, onInspect }) {
+  const containerRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const maxOffset = `-${Math.max(items.length - 1, 0) * 100}%`;
+  const x = useTransform(scrollYProgress, [0, 1], ['0%', maxOffset]);
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    if (items.length <= 1) return;
+    const idx = Math.min(
+      items.length - 1,
+      Math.max(0, Math.round(latest * (items.length - 1)))
+    );
+    setActiveIndex(idx);
+  });
+
+  if (prefersReducedMotion) {
+    return (
+      <div className="space-y-4 md:hidden">
+        {items.map((project) => (
+          <FeaturedProjectCard
+            key={project.id}
+            project={project}
+            onInspect={() => onInspect(project)}
+          />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      className="relative md:hidden"
+      style={{ height: `${Math.max(items.length, 1) * 75}vh` }}
+    >
+      <div className="sticky top-[4.5rem] flex min-h-[calc(100svh-5rem)] flex-col justify-center py-4">
+        <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
+          <span>
+            Featured {String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+          </span>
+          <span>Scroll to explore</span>
+        </div>
+
+        <div className="overflow-hidden">
+          <Motion.div className="flex will-change-transform" style={{ x }}>
+            {items.map((project) => (
+              <div key={project.id} className="w-full shrink-0 px-1">
+                <FeaturedProjectCard
+                  project={project}
+                  onInspect={() => onInspect(project)}
+                />
+              </div>
+            ))}
+          </Motion.div>
+        </div>
+
+        <div className="mt-4 flex items-center justify-center gap-2" aria-hidden="true">
+          {items.map((project, index) => (
+            <span
+              key={project.id}
+              className={`h-1.5 rounded-full transition-all duration-200 ${
+                index === activeIndex ? 'w-6 bg-primary' : 'w-1.5 bg-border'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function FeaturedProjectCard({ project, onInspect }) {
   return (
-    <article className="featured-bento-card group flex flex-col justify-between">
+    <article className="featured-bento-card group flex h-full flex-col justify-between">
       {project.image && (
         <div className="featured-project-image">
           <img

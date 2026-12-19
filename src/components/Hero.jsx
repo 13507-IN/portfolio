@@ -1,10 +1,10 @@
-import { ArrowDownRight, ArrowUpRight, FileText, Footprints, GraduationCap, MapPin, Sticker, Store } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, FileText, Footprints, MapPin, Sparkles, Sticker, Store } from 'lucide-react';
 import myimage from '../assets/myimage.jpeg';
 import { writing } from '../data/writing';
 import { FEATURED_IDS, projects } from './Projects';
 import SpotlightSection from './SpotlightSection';
 
-const projectIcons = { campuskart: Store, stepclaim: Footprints, funfy: Sticker, scholarcatalyst: GraduationCap };
+const projectIcons = { campuskart: Store, stepclaim: Footprints, funfy: Sticker, inceptiq: Sparkles };
 const featuredDemos = FEATURED_IDS.map((id) => projects.find((project) => project.id === id))
   .filter((project) => project?.demo);
 const featuredArticle = writing[0];
