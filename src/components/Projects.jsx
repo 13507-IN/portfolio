@@ -28,7 +28,8 @@ import ProjectModal from './ProjectModal';
 import SpotlightSection from './SpotlightSection';
 
 const categories = ['All', 'Full Stack', 'Frontend', 'Backend'];
-const FEATURED_IDS = ['campuskart', 'funfy', 'inceptiq'];
+// eslint-disable-next-line react-refresh/only-export-components
+export const FEATURED_IDS = ['campuskart', 'funfy', 'inceptiq'];
 
 // Shared with the backend showcase route.
 // eslint-disable-next-line react-refresh/only-export-components

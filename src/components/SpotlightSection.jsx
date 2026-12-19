@@ -16,18 +16,18 @@ export default function SpotlightSection({ label, children, className, ...props 
   }
 
   return (
-    <section
-      {...props}
-      className={`spotlight-section ${className}`}
-      onPointerMove={revealText}
-      onPointerDown={revealText}
-      onPointerLeave={hideText}
-      onPointerCancel={hideText}
-      onPointerUp={(event) => {
-        if (event.pointerType === 'touch') hideText();
-      }}
-    >
-      <div className="spotlight-text" aria-hidden="true">
+    <section {...props} className={`spotlight-section ${className}`}>
+      <div
+        className="spotlight-text"
+        aria-hidden="true"
+        onPointerMove={revealText}
+        onPointerDown={revealText}
+        onPointerLeave={hideText}
+        onPointerCancel={hideText}
+        onPointerUp={(event) => {
+          if (event.pointerType === 'touch') hideText();
+        }}
+      >
         <span>{label}</span>
         <span ref={revealRef} className="spotlight-text-fill">{label}</span>
       </div>

@@ -5,7 +5,7 @@ import SpotlightSection from './SpotlightSection';
 const highlights = [
   {
     title: 'Education',
-    line1: 'B.Tech in ECE (2024 - 2028)',
+    line1: 'B.Tech (2024–2028)',
     line2: 'Techno India Salt Lake, Kolkata',
     line3: 'Engineering foundation with hands-on software projects',
   },
@@ -63,11 +63,7 @@ export default function About() {
           >
             <div className="space-y-4 text-base leading-8 text-muted sm:text-lg">
               <p>
-                I&apos;m an{' '}
-                <span className="font-semibold text-primary">
-                  Electronics & Communication Engineering
-                </span>{' '}
-                student and developer focused on building resilient APIs,
+                I&apos;m an engineering student and developer focused on building resilient APIs,
                 intuitive user interfaces, and systems that solve real problems.
               </p>
               <p className="text-muted-2">
