@@ -381,7 +381,7 @@ section[id] {
 }
 
 .hero-visual {
-  max-width: 22rem;
+  max-width: 20rem;
 }
 
 .hero-visual img {
@@ -449,7 +449,7 @@ section[id] {
 
 @media (min-width: 1024px) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr) clamp(18rem, 25vw, 22rem);
+    grid-template-columns: minmax(0, 1fr) clamp(17rem, 24vw, 20rem);
   }
 }
 
@@ -474,7 +474,7 @@ section[id] {
   }
 
   .hero-visual {
-    max-width: 14rem;
+    max-width: 13rem;
   }
 
   .hero-caption {

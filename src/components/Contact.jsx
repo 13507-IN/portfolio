@@ -126,12 +126,11 @@ export default function Contact() {
           </p>
         </Motion.div>
 
-        <div className="contact-layout grid max-w-6xl gap-10 lg:grid-cols-[0.92fr_1.08fr]">
-          {/* Left Info Panel */}
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-8">
           <Motion.div
-            className="contact-details flex flex-col justify-between"
-            initial={{ opacity: 0, x: -40 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
+            className="contact-details grid grid-cols-1"
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
             <div>
@@ -144,7 +143,7 @@ export default function Contact() {
               </p>
             </div>
 
-            <div className="mt-8 space-y-3.5 sm:space-y-4">
+            <div>
               {contactInfo.map((item) => {
                 const Icon = item.icon;
 
@@ -153,23 +152,23 @@ export default function Contact() {
                     key={item.title}
                     className="contact-item flex items-center justify-between gap-3 sm:gap-4"
                   >
-                    <div className="flex items-center gap-3 sm:gap-4 truncate">
+                    <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                       <div className="shrink-0 text-muted">
                         <Icon size={18} aria-hidden="true" />
                       </div>
-                      <div className="truncate">
+                      <div className="min-w-0 wrap-anywhere">
                         <p className="text-sm text-muted-2">
                           {item.title}
                         </p>
                         {item.href ? (
                           <a
                             href={item.href}
-                            className="mt-0.5 block text-sm sm:text-base font-semibold text-foreground hover:text-primary truncate"
+                            className="mt-0.5 block text-sm sm:text-base font-semibold text-foreground hover:text-primary"
                           >
                             {item.value}
                           </a>
                         ) : (
-                          <p className="mt-0.5 text-sm sm:text-base font-semibold text-foreground truncate">
+                          <p className="mt-0.5 text-sm sm:text-base font-semibold text-foreground">
                             {item.value}
                           </p>
                         )}
@@ -192,14 +191,13 @@ export default function Contact() {
             </div>
           </Motion.div>
 
-          {/* Right Form Panel */}
           <Motion.div
             className="contact-form"
-            initial={{ opacity: 0, x: 40 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-name"
@@ -238,7 +236,7 @@ export default function Contact() {
                 />
               </div>
 
-              <div>
+              <div className="sm:col-span-2">
                 <label
                   htmlFor="contact-message"
                   className="mb-2 block text-sm font-semibold text-foreground"
@@ -259,7 +257,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="btn-slide-fill w-full rounded bg-primary px-6 py-4 font-semibold text-primary-foreground transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 flex items-center justify-center gap-2"
+                className="btn-slide-fill flex w-full items-center justify-center gap-2 rounded bg-primary px-6 py-4 font-semibold text-primary-foreground transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
@@ -299,7 +297,7 @@ export default function Contact() {
                   role="status"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-600 dark:text-emerald-400 font-medium"
+                  className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm font-medium text-emerald-600 sm:col-span-2 dark:text-emerald-400"
                 >
                   Message sent successfully! I&apos;ll get back to you soon.
                 </Motion.div>
@@ -310,7 +308,7 @@ export default function Contact() {
                   role="alert"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-600 dark:text-rose-400 font-medium space-y-1"
+                  className="space-y-1 rounded-2xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm font-medium text-rose-600 sm:col-span-2 dark:text-rose-400"
                 >
                   <p>{errorMessage || 'The form could not send your message.'}</p>
                   <p>
