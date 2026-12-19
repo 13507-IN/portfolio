@@ -41,11 +41,7 @@ const footerLinks = [
 export default function Footer({ onOpenCommandPalette }) {
   return (
     <footer className="relative overflow-hidden bg-surface-2">
-      <div className="page-width pt-12">
-        <p className="footer-signoff">Rishiraj Debnath</p>
-      </div>
-
-      <div className="page-width py-8">
+      <div className="page-width pt-12 pb-8">
         <div className="grid gap-10 md:grid-cols-3">
           <div className="space-y-3">
             <a
@@ -143,6 +139,9 @@ export default function Footer({ onOpenCommandPalette }) {
             </div>
           </div>
         </div>
+      </div>
+      <div className="footer-signoff-frame page-width" aria-hidden="true">
+        <p className="footer-signoff">Rishiraj Debnath</p>
       </div>
     </footer>
   );

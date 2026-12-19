@@ -68,9 +68,9 @@ export default function About() {
               </p>
               <p className="text-muted-2">
                 I founded CampusSpace, a live student marketplace, and built
-                projects such as Funfy&apos;s browser design studio and InceptIQ&apos;s
-                React and Express analysis workflow. Each one has taught me
-                to connect product decisions with implementation details.
+                Funfy&apos;s browser design studio. I&apos;m currently building StepClaim,
+                a multiplayer game that turns GPS activity into territory captures
+                on a live map.
               </p>
               <p className="text-muted-2">
                 I&apos;m looking for a web development role where I can contribute

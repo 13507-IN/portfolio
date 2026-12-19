@@ -29,7 +29,7 @@ import SpotlightSection from './SpotlightSection';
 
 const categories = ['All', 'Full Stack', 'Frontend', 'Backend'];
 // eslint-disable-next-line react-refresh/only-export-components
-export const FEATURED_IDS = ['campuskart', 'funfy', 'inceptiq'];
+export const FEATURED_IDS = ['campuskart', 'stepclaim', 'funfy', 'scholarcatalyst'];
 
 // Shared with the backend showcase route.
 // eslint-disable-next-line react-refresh/only-export-components
@@ -57,6 +57,23 @@ export const projects = [
     demo: 'https://campusspacee.com/',
     image: CampusSpaceImage,
     alt: 'CampusSpace student marketplace',
+  },
+  {
+    id: 'stepclaim',
+    title: 'StepClaim',
+    category: 'Full Stack',
+    status: 'In active development',
+    description: 'A GPS-powered multiplayer game where walking, running, and cycling claim territory on a live map.',
+    longDescription:
+      'StepClaim turns GPS activity into territory captures on an H3 hex grid. I’m building the map experience and a Fastify backend that stores captures in PostgreSQL and broadcasts updates through Socket.IO.',
+    highlights: [
+      'Maps GPS coordinates to H3 cells that players can capture and compete over',
+      'Synchronizes territory captures and player presence in real time with Socket.IO',
+      'Checks movement on the backend before accepting territory captures',
+    ],
+    tags: ['H3', 'Socket.IO', 'Fastify', 'Next.js', 'PostgreSQL'],
+    github: 'https://github.com/13507-IN/StepClaim',
+    demo: 'https://step-claim.vercel.app/',
   },
   {
     id: 'funfy',
@@ -275,7 +292,7 @@ export default function Projects() {
     };
   }, []);
 
-  // Top 3 Flagship Projects
+  // Featured projects in the same order as the hero links.
   const featuredProjects = FEATURED_IDS.map((id) =>
     projectList.find(
       (p) =>
@@ -284,8 +301,7 @@ export default function Projects() {
     )
   ).filter(Boolean);
 
-  // Fallback to top 3 if any missing
-  while (featuredProjects.length < 3 && projectList.length > featuredProjects.length) {
+  while (featuredProjects.length < FEATURED_IDS.length && projectList.length > featuredProjects.length) {
     const next = projectList.find((p) => !featuredProjects.some((f) => f.id === p.id));
     if (next) featuredProjects.push(next);
     else break;
@@ -312,7 +328,6 @@ export default function Projects() {
 
   return (
     <SpotlightSection id="projects" label="PROJECTS" className="section-shell overflow-hidden bg-background">
-      {/* SECTION 1: TOP 3 FLAGSHIP SHOWCASE */}
       <div className="page-width mb-14 sm:mb-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
@@ -320,12 +335,11 @@ export default function Projects() {
           </div>
 
           <p className="text-muted text-sm sm:text-base max-w-md">
-            A student marketplace, a browser-based design studio, and a startup
-            analysis workflow. Each solves a different product problem.
+            From campus tools and a browser-based design studio to StepClaim,
+            the live multiplayer game I’m building now.
           </p>
         </div>
 
-        {/* Top 3 Bento Showcase Grid */}
         <div className="space-y-6">
           {/* Card 01: CampusSpace (Full-width Hero Card) */}
           {featuredProjects[0] && (
@@ -335,20 +349,14 @@ export default function Projects() {
             />
           )}
 
-          {/* Cards 02 & 03: Dual Column Grid */}
-          <div className="grid gap-6 md:grid-cols-2">
-            {featuredProjects[1] && (
-              <FeaturedDualCard
-                project={featuredProjects[1]}
-                onInspect={() => setSelectedProject(featuredProjects[1])}
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {featuredProjects.slice(1).map((project) => (
+              <FeaturedProjectCard
+                key={project.id}
+                project={project}
+                onInspect={() => setSelectedProject(project)}
               />
-            )}
-            {featuredProjects[2] && (
-              <FeaturedDualCard
-                project={featuredProjects[2]}
-                onInspect={() => setSelectedProject(featuredProjects[2])}
-              />
-            )}
+            ))}
           </div>
         </div>
       </div>
@@ -564,10 +572,7 @@ function FeaturedHeroCard({ project, onInspect }) {
   );
 }
 
-/**
- * Projects 02 & 03: Dual Column Showcase Card
- */
-function FeaturedDualCard({ project, onInspect }) {
+function FeaturedProjectCard({ project, onInspect }) {
   return (
     <article className="featured-bento-card group flex flex-col justify-between">
       {project.image && (
@@ -585,6 +590,7 @@ function FeaturedDualCard({ project, onInspect }) {
             <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors">
               {project.title}
             </h3>
+            {project.status && <p className="mt-2 text-sm font-medium text-primary">{project.status}</p>}
             <p className="mt-2 text-sm sm:text-base text-muted font-normal leading-relaxed">
               {project.description}
             </p>

@@ -1,15 +1,15 @@
-import { ArrowDownRight, ArrowUpRight, ChartNoAxesCombined, FileText, MapPin, Sticker, Store } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, FileText, Footprints, GraduationCap, MapPin, Sticker, Store } from 'lucide-react';
 import myimage from '../assets/myimage.jpeg';
 import { FEATURED_IDS, projects } from './Projects';
 import SpotlightSection from './SpotlightSection';
 
-const projectIcons = { campuskart: Store, funfy: Sticker, inceptiq: ChartNoAxesCombined };
+const projectIcons = { campuskart: Store, stepclaim: Footprints, funfy: Sticker, scholarcatalyst: GraduationCap };
 const featuredDemos = FEATURED_IDS.map((id) => projects.find((project) => project.id === id))
   .filter((project) => project?.demo);
 
 export default function Hero() {
   return (
-    <SpotlightSection id="hero" label="RISHIRAJ" className="hero-shell">
+    <SpotlightSection id="hero" label="RISHIRAJ" className="hero-shell" background>
       <div className="hero-grid page-width relative z-10 grid items-start gap-7 lg:gap-16">
         <div className="hero-copy">
           <h1 className="hero-title text-foreground">
@@ -18,8 +18,7 @@ export default function Hero() {
 
           <p className="hero-summary mt-4 text-muted">
             Engineering student in Kolkata and founder of CampusSpace. I build
-            responsive interfaces and practical APIs, from the first user flow
-            to the backend that supports it.
+            responsive web apps and the APIs behind them.
           </p>
 
           <p className="hero-details mt-3">
