@@ -1,123 +1,69 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
+import { projectSkills, skillsOverview } from '../data/projectSkills';
 import SpotlightSection from './SpotlightSection';
 
-const categories = ['All', 'Frontend', 'Backend', 'Data & DevOps'];
-
-const skillGroups = [
-  {
-    category: 'Frontend',
-    title: 'Interfaces & interaction',
-    description:
-      'Responsive web interfaces, product flows, and browser-based creative tools.',
-    technologies: [
-      'React',
-      'Next.js',
-      'JavaScript',
-      'TypeScript',
-      'HTML',
-      'CSS',
-      'Tailwind CSS',
-      'Vite',
-      'Framer Motion',
-      'Fabric.js',
-      'Chart.js',
-    ],
-    examples: 'Funfy · InceptIQ · FinMate',
-  },
-  {
-    category: 'Backend',
-    title: 'APIs & services',
-    description:
-      'Application APIs, authentication flows, and asynchronous services.',
-    technologies: [
-      'Node.js',
-      'Express',
-      'Rust',
-      'Axum',
-      'PHP',
-      'REST APIs',
-      'JWT',
-      'OAuth 2.0',
-      'Redis',
-    ],
-    examples: 'Rishiraj Auth · Clip · CampusSpace',
-  },
-  {
-    category: 'Data & DevOps',
-    title: 'Data & delivery',
-    description:
-      'Relational and document databases, ORM workflows, version control, and deployment.',
-    technologies: [
-      'PostgreSQL',
-      'MongoDB',
-      'MySQL',
-      'Prisma',
-      'SQLx',
-      'Git',
-      'GitHub Actions',
-      'Vercel',
-      'Render',
-    ],
-    examples: 'Clip · InceptIQ · ScholarCatalyst · FinMate',
-  },
-];
+const projects = Object.keys(projectSkills);
+const directions = ['north', 'west', 'east', 'south'];
 
 export default function Skills() {
-  const [activeCategory, setActiveCategory] = useState('All');
-  const visibleGroups =
-    activeCategory === 'All'
-      ? skillGroups
-      : skillGroups.filter((group) => group.category === activeCategory);
+  const [activeProject, setActiveProject] = useState(projects[0]);
+  const skills = projectSkills[activeProject];
+  const [activeSkill, setActiveSkill] = useState(null);
+  const selectedSkill = skills.find(({ name }) => name === activeSkill) ?? skills[0];
 
   return (
     <SpotlightSection id="skills" label="SKILLS" className="section-shell bg-surface-2">
       <div className="page-width">
-        <div className="skills-intro">
-          <div>
-            <h2 className="section-heading text-foreground">
-              Tools behind the work.
-            </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
-              A practical stack, shown in context. Choose a discipline to see
-              where each set of tools appears in my projects.
-            </p>
-          </div>
+        <h2 className="section-heading mb-6 text-foreground">Skills</h2>
+        <ul className="skills-overview" aria-label="All skills">
+          {skillsOverview.map((skill) => <li key={skill}>{skill}</li>)}
+        </ul>
 
-          <div className="skills-filters" aria-label="Filter technologies">
-            {categories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                className={`skills-filter${activeCategory === category ? ' is-active' : ''}`}
-                onClick={() => setActiveCategory(category)}
-                aria-pressed={activeCategory === category}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
+        <h3 className="skill-map-heading">How the skills fit together</h3>
+        <p className="mb-4 mt-2 text-muted">Pick a project, then select a skill to see how I used it.</p>
+        <div className="skill-project-buttons" role="group" aria-label="Choose a project">
+          {projects.map((project) => (
+            <button
+              key={project}
+              type="button"
+              aria-pressed={activeProject === project}
+              onClick={() => {
+                if (project === activeProject) return;
+                setActiveProject(project);
+                setActiveSkill(null);
+              }}
+            >
+              {project}
+            </button>
+          ))}
         </div>
 
-        <div className="skills-list" aria-live="polite">
-          {visibleGroups.map((group) => (
-            <article className="skill-group" key={group.category}>
-              <div className="skill-group-copy">
-                <h3>{group.title}</h3>
-                <p>{group.description}</p>
-              </div>
-
-              <ul className="skill-technology-list" aria-label={`${group.title} technologies`}>
-                {group.technologies.map((technology) => (
-                  <li key={technology}>{technology}</li>
+        <div key={activeProject} className="skill-diagram" role="group" aria-label={`${activeProject} skill map`}>
+          <div className="skill-diagram-center">
+            <span>
+              {activeProject.split(/(?<=[a-z])(?=[A-Z][a-z])/).map((word, index) => (
+                <Fragment key={word}>{index > 0 && <wbr />}{word}</Fragment>
+              ))}
+            </span>
+          </div>
+          {directions.map((direction) => {
+            const branch = skills.filter((skill) => skill.direction === direction);
+            return (
+              <ul key={direction} className={`skill-branch skill-branch--${direction}`} style={{ '--node-count': branch.length }}>
+                {branch.map(({ name }) => (
+                  <li key={name} className="skill-node">
+                    <button type="button" aria-pressed={selectedSkill.name === name} aria-controls="skill-usage" onClick={() => setActiveSkill(name)}>
+                      {name}
+                    </button>
+                  </li>
                 ))}
               </ul>
-
-              <p className="skill-examples">
-                <span>In projects</span>
-                {group.examples}
-              </p>
-            </article>
-          ))}
+            );
+          })}
+        </div>
+        <div id="skill-usage" className="skill-usage" role="status">
+          <p className="font-semibold text-foreground">{selectedSkill.name} in {activeProject}</p>
+          {selectedSkill.usage && <p className="mt-1 text-muted">{selectedSkill.usage}</p>}
         </div>
       </div>
     </SpotlightSection>
