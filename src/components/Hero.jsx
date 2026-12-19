@@ -1,9 +1,10 @@
 import { ArrowDownRight, FileText, MapPin } from 'lucide-react';
 import myimage from '../assets/myimage.jpeg';
+import SpotlightSection from './SpotlightSection';
 
 export default function Hero() {
   return (
-    <section id="hero" className="hero-shell relative flex items-center">
+    <SpotlightSection id="hero" label="RISHIRAJ" className="hero-shell flex items-center">
       <div className="hero-grid page-width relative z-10 grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div className="hero-copy">
           <h1 className="hero-title text-foreground">
@@ -50,6 +51,6 @@ export default function Hero() {
           </figcaption>
         </figure>
       </div>
-    </section>
+    </SpotlightSection>
   );
 }

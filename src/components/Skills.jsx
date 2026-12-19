@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import SpotlightSection from './SpotlightSection';
 
 const categories = ['All', 'Frontend', 'Backend', 'Data & DevOps'];
 
@@ -69,7 +70,7 @@ export default function Skills() {
       : skillGroups.filter((group) => group.category === activeCategory);
 
   return (
-    <section id="skills" className="section-shell bg-surface-2">
+    <SpotlightSection id="skills" label="SKILLS" className="section-shell bg-surface-2">
       <div className="page-width">
         <div className="skills-intro">
           <div>
@@ -119,6 +120,6 @@ export default function Skills() {
           ))}
         </div>
       </div>
-    </section>
+    </SpotlightSection>
   );
 }

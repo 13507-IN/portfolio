@@ -106,6 +106,62 @@
   line-height: 1;
 }
 
+.spotlight-section {
+  position: relative;
+}
+
+.spotlight-section > .page-width {
+  position: relative;
+}
+
+.spotlight-text {
+  position: absolute;
+  inset: 1.5rem 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font-size: clamp(2rem, 12vw, 10rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-foreground) 8%, transparent);
+}
+
+#hero > .spotlight-text {
+  inset: 0;
+}
+
+.spotlight-text-fill {
+  --spotlight-radius: clamp(120px, 14vw, 175px);
+  --spotlight-mask: radial-gradient(
+    circle var(--spotlight-radius) at var(--spotlight-x, -1000px) var(--spotlight-y, -1000px),
+    #000 0%, rgb(0 0 0 / 96%) 12%, rgb(0 0 0 / 85%) 25%,
+    rgb(0 0 0 / 68%) 40%, rgb(0 0 0 / 48%) 55%, rgb(0 0 0 / 28%) 70%,
+    rgb(0 0 0 / 12%) 85%, rgb(0 0 0 / 3%) 94%, transparent 100%
+  );
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: var(--spotlight-opacity, 0);
+  color: color-mix(in srgb, var(--color-foreground) 68%, transparent);
+  -webkit-text-stroke: 1px currentColor;
+  text-shadow: 0 0 25px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  -webkit-mask-image: var(--spotlight-mask);
+  mask-image: var(--spotlight-mask);
+  transition: opacity 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-text-fill {
+    transition: none;
+  }
+}
+
 .hero-shell {
   min-height: calc(100svh - 4.75rem);
   padding-block: clamp(4rem, 7vw, 6rem) 3rem;

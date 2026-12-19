@@ -25,6 +25,7 @@ import CampusSpaceImage from '../assets/campusspace.jpg';
 import CommunitySyncImage from '../assets/communitysync.jpg';
 import BarcelonaImage from '../assets/barcelona.jpg';
 import ProjectModal from './ProjectModal';
+import SpotlightSection from './SpotlightSection';
 
 const categories = ['All', 'Full Stack', 'Frontend', 'Backend'];
 const FEATURED_IDS = ['campuskart', 'funfy', 'inceptiq'];
@@ -309,7 +310,7 @@ export default function Projects() {
     : filteredOtherProjects.slice(0, 6);
 
   return (
-    <section id="projects" className="section-shell relative overflow-hidden bg-background">
+    <SpotlightSection id="projects" label="PROJECTS" className="section-shell overflow-hidden bg-background">
       {/* SECTION 1: TOP 3 FLAGSHIP SHOWCASE */}
       <div className="page-width mb-14 sm:mb-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -442,7 +443,7 @@ export default function Projects() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
-    </section>
+    </SpotlightSection>
   );
 }
 

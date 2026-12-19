@@ -2,6 +2,7 @@ import { motion as Motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Mail, MapPin, Phone, Copy, Check, Send } from 'lucide-react';
 import { useState } from 'react';
+import SpotlightSection from './SpotlightSection';
 
 export default function Contact() {
   const [ref, inView] = useInView({
@@ -103,8 +104,9 @@ export default function Contact() {
   ];
 
   return (
-    <section
+    <SpotlightSection
       id="contact"
+      label="CONTACT"
       ref={ref}
       className="section-shell bg-background"
     >
@@ -323,6 +325,6 @@ export default function Contact() {
           </Motion.div>
         </div>
       </div>
-    </section>
+    </SpotlightSection>
   );
 }

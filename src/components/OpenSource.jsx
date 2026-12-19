@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github } from 'lucide-react';
+import SpotlightSection from './SpotlightSection';
 
 const categories = ['All', 'Merged PRs', 'Community', 'Libraries & Tools'];
 
@@ -95,7 +96,7 @@ export default function OpenSource() {
       : contributions.filter((c) => c.category === activeCategory);
 
   return (
-    <section id="opensource" className="section-shell relative overflow-hidden bg-surface-2/50">
+    <SpotlightSection id="opensource" label="OPEN SOURCE" className="section-shell overflow-hidden bg-surface-2/50">
       <div className="page-width mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <h2 className="section-heading text-foreground">
@@ -190,6 +191,6 @@ export default function OpenSource() {
           </a>
         </div>
       </div>
-    </section>
+    </SpotlightSection>
   );
 }

@@ -1,5 +1,6 @@
 import { motion as Motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
+import SpotlightSection from './SpotlightSection';
 
 const highlights = [
   {
@@ -29,8 +30,9 @@ export default function About() {
   });
 
   return (
-    <section
+    <SpotlightSection
       id="about"
+      label="ABOUT"
       ref={ref}
       className="section-shell bg-background"
     >
@@ -115,6 +117,6 @@ export default function About() {
           </div>
         </div>
       </div>
-    </section>
+    </SpotlightSection>
   );
 }
