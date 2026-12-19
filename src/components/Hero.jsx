@@ -14,14 +14,27 @@ export default function Hero() {
     <SpotlightSection label="RISHIRAJ" className="hero-shell" background>
       <div className="hero-grid page-width relative z-10 grid items-start gap-7 lg:gap-16">
         <div className="hero-copy">
-          <h1 className="hero-title text-foreground">
-            I build useful web products.
-          </h1>
+          <div className="grid grid-cols-[minmax(0,1fr)_6.75rem] items-start gap-4 sm:grid-cols-[minmax(0,1fr)_10rem] sm:gap-6 lg:block">
+            <div className="min-w-0">
+              <h1 className="hero-title text-foreground">
+                I build useful web products.
+              </h1>
 
-          <p className="hero-summary mt-4 text-muted">
-            Engineering student in Kolkata and founder of CampusSpace. I build
-            responsive web apps and the APIs behind them.
-          </p>
+              <p className="hero-summary mt-3 text-muted sm:mt-4">
+                Engineering student in Kolkata and founder of CampusSpace. I build
+                responsive web apps and the APIs behind them.
+              </p>
+            </div>
+
+            <figure className="w-full pt-1 lg:hidden">
+              <img
+                src={myimage}
+                alt="Portrait of Rishiraj Debnath"
+                className="aspect-[4/5] w-full rounded-md bg-surface-2 object-cover object-top"
+                fetchPriority="high"
+              />
+            </figure>
+          </div>
 
           <p className="hero-details mt-3">
             <span className="hero-detail-item">
@@ -79,7 +92,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <figure className="hero-visual relative w-full">
+        <figure className="hero-visual relative hidden w-full lg:block">
           <img
             src={myimage}
             alt="Portrait of Rishiraj Debnath"
