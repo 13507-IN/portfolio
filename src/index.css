@@ -37,7 +37,7 @@
   html {
     color-scheme: light;
     scroll-behavior: auto;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100vw;
   }
 
@@ -65,7 +65,7 @@
   body {
     @apply bg-background text-foreground antialiased;
     min-height: 100vh;
-    overflow-x: hidden;
+    overflow-x: clip;
     max-width: 100vw;
     font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   }

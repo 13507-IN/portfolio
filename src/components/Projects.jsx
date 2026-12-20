@@ -621,7 +621,7 @@ function MobileFeaturedCarousel({ projects: items, onInspect }) {
       className="relative md:hidden"
       style={{ height: `${Math.max(items.length, 1) * 75}vh` }}
     >
-      <div className="sticky top-[4.5rem] flex min-h-[calc(100svh-5rem)] flex-col justify-center py-4">
+      <div className="sticky top-[4.25rem] flex h-[calc(100svh-4.25rem)] flex-col justify-center py-4">
         <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
           <span>
             Featured {String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
