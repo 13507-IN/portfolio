@@ -531,7 +531,14 @@ section[id],
   }
 
   .hero-action {
-    padding-inline: 0.6rem;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.8125rem;
+  }
+
+  .project-card-content {
+    padding: 1rem;
+    gap: 0.55rem;
   }
 
   .hero-project-links {

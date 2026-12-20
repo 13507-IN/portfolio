@@ -273,6 +273,17 @@ export default function Projects() {
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllOther, setShowAllOther] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -322,9 +333,10 @@ export default function Projects() {
     return matchesCategory && matchesSearch;
   });
 
+  const initialLimit = isMobile ? 3 : 6;
   const displayedOtherProjects = showAllOther
     ? filteredOtherProjects
-    : filteredOtherProjects.slice(0, 6);
+    : filteredOtherProjects.slice(0, initialLimit);
 
   return (
     <SpotlightSection id="projects" label="PROJECTS" className="section-shell overflow-x-clip bg-background">
@@ -441,14 +453,14 @@ export default function Projects() {
         )}
 
         {/* Show More / Show Less Toggle Button */}
-        {filteredOtherProjects.length > 6 && (
-          <div className="mt-10 text-center">
+        {filteredOtherProjects.length > initialLimit && (
+          <div className="mt-8 sm:mt-10 text-center">
             <button
               onClick={() => setShowAllOther((prev) => !prev)}
-              className="inline-flex items-center gap-2 bg-surface-3 px-6 py-3 text-sm font-semibold text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="inline-flex items-center gap-2 bg-surface-3 px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-sm font-semibold text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
             >
               <span>{showAllOther ? 'Show Less' : `View All Projects (${filteredOtherProjects.length})`}</span>
-              {showAllOther ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+              {showAllOther ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
             </button>
           </div>
         )}
@@ -669,26 +681,26 @@ function FeaturedProjectCard({ project, onInspect }) {
           />
         </div>
       )}
-      <div className="featured-project-copy p-6 sm:p-8">
-        <div className="space-y-4">
+      <div className="featured-project-copy p-4 sm:p-8">
+        <div className="space-y-2.5 sm:space-y-4">
           <div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors">
+            <h3 className="text-xl sm:text-3xl font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors">
               {project.title}
             </h3>
-            {project.status && <p className="mt-2 text-sm font-medium text-primary">{project.status}</p>}
-            <p className="mt-2 text-sm sm:text-base text-muted font-normal leading-relaxed">
+            {project.status && <p className="mt-1 text-xs sm:text-sm font-medium text-primary">{project.status}</p>}
+            <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-muted font-normal leading-relaxed line-clamp-2 md:line-clamp-none">
               {project.description}
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 pt-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1 sm:pt-2">
             {project.tags.slice(0, 3).map((tag) => (
               <span key={tag} className="project-tag">{tag}</span>
             ))}
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-4">
+        <div className="mt-3.5 sm:mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
           <button
             onClick={onInspect}
             className="project-text-link"
@@ -751,7 +763,7 @@ function ProjectCard({ project, onInspect }) {
           <span>{project.category}</span>
         </div>
 
-        <p className="project-card-description">
+        <p className="project-card-description line-clamp-2 md:line-clamp-none">
           {project.description}
         </p>
 

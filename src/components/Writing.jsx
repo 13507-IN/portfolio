@@ -145,22 +145,22 @@ export default function Writing() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {writingProfiles.map(({ name, platform, url }) => (
               <a
                 key={url}
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-sm"
               >
                 {platform === 'medium' ? (
-                  <MediumLogo className="h-4 w-4" />
+                  <MediumLogo className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 ) : (
-                  <DevLogo className="h-4 w-4" />
+                  <DevLogo className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 )}
                 <span>{name}</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <ArrowUpRight size={13} className="sm:h-4 sm:w-4" aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -168,43 +168,43 @@ export default function Writing() {
 
         {/* Featured Lead Article Card */}
         {featuredArticle && (
-          <article className="group mb-6 overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-primary/50">
-            <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
-              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+          <article className="group mb-5 sm:mb-6 overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-primary/50">
+            <div className="grid gap-4 sm:gap-6 lg:grid-cols-12 lg:items-stretch">
+              <div className="flex flex-col justify-between p-4 sm:p-8 lg:col-span-7">
                 <div>
-                  <div className="mb-4 flex flex-wrap items-center gap-3">
+                  <div className="mb-3 sm:mb-4 flex flex-wrap items-center gap-2 sm:gap-3">
                     <PlatformBadge
                       platform={featuredArticle.platform}
                       publication={featuredArticle.publication}
                     />
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                      <Sparkles size={13} aria-hidden="true" />
-                      Featured Article
+                      <Sparkles size={12} aria-hidden="true" />
+                      Featured
                     </span>
                     {featuredArticle.minutes && (
                       <span className="inline-flex items-center gap-1 text-xs text-muted-2">
                         <Clock size={12} aria-hidden="true" />
-                        {featuredArticle.minutes} min read
+                        {featuredArticle.minutes} min
                       </span>
                     )}
                     {featuredArticle.publishedAt && (
-                      <span className="text-xs text-muted-2">{featuredArticle.publishedAt}</span>
+                      <span className="hidden sm:inline text-xs text-muted-2">{featuredArticle.publishedAt}</span>
                     )}
                   </div>
 
-                  <h3 className="text-xl font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl lg:text-3xl">
+                  <h3 className="text-lg font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-primary sm:text-2xl lg:text-3xl">
                     <a href={featuredArticle.url} target="_blank" rel="noopener noreferrer">
                       {featuredArticle.title}
                     </a>
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+                  <p className="mt-2 sm:mt-3 text-xs leading-relaxed text-muted line-clamp-2 md:line-clamp-none sm:text-base">
                     {featuredArticle.summary}
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-5">
-                  <div className="flex flex-wrap gap-2">
+                <div className="mt-4 sm:mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3.5 sm:pt-5">
+                  <div className="hidden sm:flex flex-wrap gap-2">
                     {featuredArticle.tags?.map((tag) => (
                       <span key={tag} className="project-tag">
                         #{tag}
@@ -216,10 +216,10 @@ export default function Writing() {
                     href={featuredArticle.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-light"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-primary transition-colors hover:text-primary-light"
                   >
                     <span>Read on {featuredArticle.publication}</span>
-                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <ArrowUpRight size={14} className="sm:h-4 sm:w-4" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -229,7 +229,7 @@ export default function Writing() {
                 href={featuredArticle.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative flex min-h-[220px] flex-col justify-between border-t border-border bg-surface-2 p-6 lg:col-span-5 lg:border-t-0 lg:border-l"
+                className={`relative ${featuredArticle.coverImage ? 'flex' : 'hidden lg:flex'} min-h-[180px] lg:min-h-[220px] flex-col justify-between border-t border-border bg-surface-2 p-4 sm:p-6 lg:col-span-5 lg:border-t-0 lg:border-l`}
                 aria-label={`Read ${featuredArticle.title}`}
               >
                 {featuredArticle.coverImage ? (
@@ -306,15 +306,15 @@ export default function Writing() {
                 </a>
               )}
 
-              <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+              <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
                 <div>
-                  <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mb-2.5 sm:mb-3.5 flex flex-wrap items-center justify-between gap-2">
                     <PlatformBadge
                       platform={article.platform}
                       publication={article.publication}
                     />
-                    <div className="flex items-center gap-3 text-xs text-muted-2">
-                      {article.publishedAt && <span>{article.publishedAt}</span>}
+                    <div className="flex items-center gap-2 sm:gap-3 text-xs text-muted-2">
+                      {article.publishedAt && <span className="hidden sm:inline">{article.publishedAt}</span>}
                       {article.minutes && (
                         <span className="inline-flex items-center gap-1">
                           <Clock size={12} aria-hidden="true" />
@@ -324,20 +324,20 @@ export default function Writing() {
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-xl">
+                  <h3 className="text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary line-clamp-2 md:line-clamp-none sm:text-xl">
                     <a href={article.url} target="_blank" rel="noopener noreferrer">
                       {article.title}
                     </a>
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                  <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm leading-relaxed text-muted line-clamp-2 md:line-clamp-none">
                     {article.summary}
                   </p>
                 </div>
 
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+                <div className="mt-3.5 sm:mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-3 sm:pt-4">
                   <div className="flex flex-wrap gap-1.5">
-                    {article.tags?.slice(0, 3).map((tag) => (
+                    {article.tags?.slice(0, 2).map((tag) => (
                       <span key={tag} className="project-tag">
                         #{tag}
                       </span>
@@ -348,10 +348,10 @@ export default function Writing() {
                     href={article.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors hover:text-primary-light"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-primary transition-colors hover:text-primary-light"
                   >
                     <span>Read</span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <ArrowUpRight size={14} className="sm:h-4 sm:w-4" aria-hidden="true" />
                   </a>
                 </div>
               </div>
