@@ -1,11 +1,11 @@
-import { Fragment, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { Code2, Cpu, Database, Layers, Sparkles, Wrench, X } from 'lucide-react';
 import { projectSkills, skillsOverview } from '../data/projectSkills';
-import SpotlightSection from './SpotlightSection';
+import Section from './Section';
+import SkillFlow from './SkillFlow';
 
 const projects = Object.keys(projectSkills);
-const directions = ['north', 'west', 'east', 'south'];
 
 const SKILL_GROUPS = [
   {
@@ -50,9 +50,7 @@ export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [popupSkill, setPopupSkill] = useState(null);
   const [activeProject, setActiveProject] = useState(projects[0]);
-  const skills = projectSkills[activeProject];
   const [activeSkill, setActiveSkill] = useState(null);
-  const selectedSkill = skills.find(({ name }) => name === activeSkill) ?? skills[0];
 
   // Build reverse lookup: skill name -> [{ project, usage }]
   const skillUsageMap = useMemo(() => {
@@ -82,7 +80,7 @@ export default function Skills() {
   };
 
   return (
-    <SpotlightSection id="skills" label="SKILLS" className="section-shell bg-surface-2">
+    <Section id="skills" ridge className="section-shell land--moss">
       <div className="page-width">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -152,8 +150,8 @@ export default function Skills() {
                     aria-expanded={isSelected}
                     className={`group inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs sm:px-3 sm:py-2 sm:text-sm font-medium transition-colors ${
                       isSelected
-                        ? 'border-primary bg-primary text-primary-foreground shadow-[0_8px_24px_-6px_rgba(251,113,133,0.45)]'
-                        : 'border-border bg-surface text-foreground hover:border-primary/70 hover:bg-surface-3 hover:shadow-[0_10px_24px_-8px_rgba(251,113,133,0.35)]'
+                        ? 'border-primary bg-primary text-primary-foreground shadow-[0_8px_24px_-6px_rgba(20,60,60,0.25)]'
+                        : 'border-border bg-surface text-foreground hover:border-primary/70 hover:bg-surface-3 hover:shadow-[0_10px_24px_-8px_rgba(20,60,60,0.25)]'
                     }`}
                   >
                     <span
@@ -189,7 +187,7 @@ export default function Skills() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -6 }}
               transition={{ type: 'spring', stiffness: 380, damping: 28 }}
-              className="mb-10 rounded-2xl border border-primary/40 bg-surface p-4 sm:p-6 shadow-[0_20px_50px_-15px_rgba(251,113,133,0.22)]"
+              className="mb-10 rounded-2xl border border-primary/40 bg-surface p-4 sm:p-6 shadow-[0_20px_50px_-15px_rgba(20,60,60,0.25)]"
               role="region"
               aria-label={`${popupSkill} details`}
             >
@@ -232,7 +230,7 @@ export default function Skills() {
                         </span>
                         <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary">
                           <Sparkles size={11} />
-                          View in map
+                          See the flow
                         </span>
                       </div>
                       <p className="mt-1 text-xs leading-relaxed text-muted">{usage}</p>
@@ -250,7 +248,7 @@ export default function Skills() {
 
         {/* Project Skill Map */}
         <h3 className="skill-map-heading">How the skills fit together</h3>
-        <p className="mb-4 mt-2 text-xs sm:text-sm text-muted">Pick a project, then select a skill to see how I used it.</p>
+        <p className="mb-4 mt-2 text-xs sm:text-sm text-muted">Pick a project and follow the work from left to right.</p>
         <div className="skill-project-buttons" role="group" aria-label="Choose a project">
           {projects.map((project) => (
             <Motion.button
@@ -270,61 +268,8 @@ export default function Skills() {
           ))}
         </div>
 
-        <Motion.div
-          key={activeProject}
-          initial={{ opacity: 0, scale: 0.97, y: 8 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-          className="skill-diagram"
-          role="group"
-          aria-label={`${activeProject} skill map`}
-        >
-          <div className="skill-diagram-center">
-            <span>
-              {activeProject.split(/(?<=[a-z])(?=[A-Z][a-z])/).map((word, index) => (
-                <Fragment key={word}>{index > 0 && <wbr />}{word}</Fragment>
-              ))}
-            </span>
-          </div>
-          {directions.map((direction) => {
-            const branch = skills.filter((skill) => skill.direction === direction);
-            return (
-              <ul key={direction} className={`skill-branch skill-branch--${direction}`} style={{ '--node-count': branch.length }}>
-                {branch.map(({ name }) => (
-                  <li key={name} className="skill-node">
-                    <Motion.button
-                      type="button"
-                      whileHover={{ scale: 1.05, y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                      aria-pressed={selectedSkill.name === name}
-                      aria-controls="skill-usage"
-                      onClick={() => setActiveSkill(name)}
-                    >
-                      {name}
-                    </Motion.button>
-                  </li>
-                ))}
-              </ul>
-            );
-          })}
-        </Motion.div>
-
-        <AnimatePresence mode="wait">
-          <Motion.div
-            key={`${activeProject}-${selectedSkill.name}`}
-            id="skill-usage"
-            className="skill-usage rounded-xl border border-border"
-            role="status"
-            initial={{ opacity: 0, y: 6, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.2 }}
-          >
-            <p className="font-semibold text-foreground">{selectedSkill.name} in {activeProject}</p>
-            {selectedSkill.usage && <p className="mt-1 text-sm text-muted">{selectedSkill.usage}</p>}
-          </Motion.div>
-        </AnimatePresence>
+        <SkillFlow key={activeProject} project={activeProject} activeSkill={activeSkill} />
       </div>
-    </SpotlightSection>
+    </Section>
   );
 }

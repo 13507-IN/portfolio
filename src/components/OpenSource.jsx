@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Github } from 'lucide-react';
-import SpotlightSection from './SpotlightSection';
+import Section from './Section';
 
 const categories = ['All', 'Merged PRs', 'Community'];
 
@@ -72,7 +72,7 @@ export default function OpenSource() {
       : contributions.filter((c) => c.category === activeCategory);
 
   return (
-    <SpotlightSection id="opensource" label="OPEN SOURCE" className="section-shell overflow-hidden bg-surface-2/50">
+    <Section id="opensource" className="section-shell land--lagoon">
       <div className="page-width mb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <h2 className="section-heading text-foreground">
@@ -161,12 +161,12 @@ export default function OpenSource() {
             href="https://github.com/13507-IN"
             target="_blank"
             rel="noopener noreferrer"
-            className="open-source-profile-link"
+            className="key"
           >
             <Github size={17} aria-hidden="true" /> Visit GitHub profile
           </a>
         </div>
       </div>
-    </SpotlightSection>
+    </Section>
   );
 }
