@@ -10,10 +10,9 @@ import Writing from './components/Writing';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
 import CommandPalette from './components/CommandPalette';
 import BackendShowcase from './components/BackendShowcase';
-import './index.css';
+
 
 function MainLayout({ onOpenCommandPalette, theme, setTheme }) {
   return (
@@ -24,7 +23,7 @@ function MainLayout({ onOpenCommandPalette, theme, setTheme }) {
         setTheme={setTheme}
       />
       <main id="hero" className="home-page">
-        <Hero />
+        <Hero theme={theme} />
         <div className="home-sections">
           <About />
           <Projects />
@@ -76,7 +75,6 @@ export default function App() {
 
   return (
     <Router>
-      <CustomCursor />
       <CommandPalette
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}

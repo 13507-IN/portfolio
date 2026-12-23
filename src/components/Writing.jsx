@@ -1,7 +1,7 @@
-import { ArrowUpRight, BookOpen, Clock, Heart, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Clock, Heart, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { writing as initialWriting, writingProfiles } from '../data/writing';
-import SpotlightSection from './SpotlightSection';
+import Section from './Section';
 
 function DevLogo({ className = 'h-5 w-5' }) {
   return (
@@ -130,15 +130,11 @@ export default function Writing() {
   const [featuredArticle, ...otherArticles] = articles;
 
   return (
-    <SpotlightSection id="writing" label="WRITING" className="section-shell bg-background">
+    <Section id="writing" className="section-shell bg-background">
       <div className="page-width">
         {/* Section Header + Publication Profile Links */}
         <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-              <BookOpen size={13} aria-hidden="true" />
-              <span>Published Engineering &amp; Tech Writing</span>
-            </div>
             <h2 className="section-heading text-foreground">Technical write-ups</h2>
             <p className="section-copy mt-3">
               Deep-dives on OCR pipelines, ChatOps architecture, developer tooling, and emerging tech.
@@ -359,6 +355,6 @@ export default function Writing() {
           ))}
         </div>
       </div>
-    </SpotlightSection>
+    </Section>
   );
 }

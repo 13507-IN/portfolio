@@ -2,7 +2,7 @@ import { motion as Motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Mail, MapPin, Phone, Copy, Check, Send } from 'lucide-react';
 import { useState } from 'react';
-import SpotlightSection from './SpotlightSection';
+import Section from './Section';
 
 export default function Contact() {
   const [ref, inView] = useInView({
@@ -104,9 +104,9 @@ export default function Contact() {
   ];
 
   return (
-    <SpotlightSection
+    <Section
       id="contact"
-      label="CONTACT"
+     
       ref={ref}
       className="section-shell bg-background"
     >
@@ -257,7 +257,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className="btn-slide-fill flex w-full items-center justify-center gap-2 rounded bg-primary px-6 py-4 font-semibold text-primary-foreground transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
+                className="key key--primary w-full disabled:cursor-not-allowed disabled:opacity-60 sm:col-span-2"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
@@ -323,6 +323,6 @@ export default function Contact() {
           </Motion.div>
         </div>
       </div>
-    </SpotlightSection>
+    </Section>
   );
 }

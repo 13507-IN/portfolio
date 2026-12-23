@@ -230,7 +230,7 @@ export default function ProjectModal({ project, onClose }) {
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-slide-fill flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 hover:shadow-primary/40 transition-all hover:bg-primary-light active:scale-95"
+                  className="flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-xs sm:text-sm font-semibold text-primary-foreground shadow-md shadow-primary/25 hover:shadow-primary/40 transition-all hover:bg-primary-light active:scale-95"
                 >
                   <ExternalLink size={14} /> Live Demo
                 </a>

@@ -41,7 +41,10 @@ const footerLinks = [
 
 export default function Footer({ onOpenCommandPalette }) {
   return (
-    <footer className="relative overflow-hidden bg-surface-2">
+    <footer className="relative overflow-x-clip bg-surface-2">
+      <svg className="ridge ridge--footer" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 90V30C190 6 330 74 560 66S900 14 1080 26s240 46 360 22V90Z" />
+      </svg>
       <div className="page-width pt-12 pb-8">
         <div className="grid gap-10 md:grid-cols-3">
           <div className="space-y-3">

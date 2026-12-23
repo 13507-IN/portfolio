@@ -1,19 +1,6 @@
-import { motion as Motion, AnimatePresence, useScroll, useTransform, useMotionValueEvent, useReducedMotion } from 'framer-motion';
-import {
-  ExternalLink,
-  Github,
-  Sparkles,
-  Layers,
-  ArrowUpRight,
-  Filter,
-  RefreshCw,
-  Search,
-  CheckCircle2,
-  BookOpen,
-  ChevronDown,
-  ChevronUp,
-} from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, ChevronDown, ChevronUp, ExternalLink, Github, Search } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { fetchGitHubProjects } from '../services/githubService';
 
 import ToDoImage from '../assets/taskmaster.png';
@@ -25,7 +12,8 @@ import CampusSpaceImage from '../assets/campusspace.jpg';
 import CommunitySyncImage from '../assets/communitysync.jpg';
 import BarcelonaImage from '../assets/barcelona.jpg';
 import ProjectModal from './ProjectModal';
-import SpotlightSection from './SpotlightSection';
+import FeaturedTrail, { HexBoard } from './FeaturedTrail';
+import Section from './Section';
 
 const categories = ['All', 'Full Stack', 'Frontend', 'Backend'];
 // eslint-disable-next-line react-refresh/only-export-components
@@ -339,49 +327,11 @@ export default function Projects() {
     : filteredOtherProjects.slice(0, initialLimit);
 
   return (
-    <SpotlightSection id="projects" label="PROJECTS" className="section-shell overflow-x-clip bg-background">
-      <div className="page-width mb-14 sm:mb-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <h2 className="section-heading text-foreground">Selected work</h2>
-          </div>
-
-          <p className="text-muted text-sm sm:text-base max-w-md">
-            From campus tools and a browser-based design studio to StepClaim,
-            the live multiplayer game I’m building now.
-          </p>
-        </div>
-
-        {/* Mobile-only sticky horizontal scroll for the 4 featured projects */}
-        <MobileFeaturedCarousel
-          projects={featuredProjects}
-          onInspect={(project) => setSelectedProject(project)}
-        />
-
-        {/* Tablet & Desktop layout */}
-        <div className="hidden md:block space-y-6">
-          {/* Card 01: CampusSpace (Full-width Hero Card) */}
-          {featuredProjects[0] && (
-            <FeaturedHeroCard
-              project={featuredProjects[0]}
-              onInspect={() => setSelectedProject(featuredProjects[0])}
-            />
-          )}
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {featuredProjects.slice(1).map((project) => (
-              <FeaturedProjectCard
-                key={project.id}
-                project={project}
-                onInspect={() => setSelectedProject(project)}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
+    <Section id="projects" className="projects-section">
+      <FeaturedTrail projects={featuredProjects} onInspect={setSelectedProject} />
 
       {/* SECTION 2: ALL OTHER PROJECTS & GITHUB REPOSITORIES */}
-      <div className="page-width pt-10">
+      <div className="page-width all-projects">
         <div className="mb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
           <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mt-1">
@@ -402,7 +352,7 @@ export default function Projects() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search projects or stack..."
-                className="w-full sm:w-56 rounded-xl border border-border bg-surface-2/80 pl-9 pr-3.5 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted focus:border-primary focus:outline-none transition-colors"
+                className="w-full sm:w-64 rounded-xl border border-border bg-surface pl-9 pr-3.5 py-2 text-xs sm:text-sm text-foreground placeholder:text-muted focus:border-primary focus:outline-none transition-colors"
               />
             </div>
 
@@ -412,7 +362,7 @@ export default function Projects() {
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3 py-2 text-sm font-semibold transition-colors ${
+                  className={`rounded-xl px-3 py-2 text-sm font-semibold transition-colors ${
                     activeCategory === cat
                       ? 'bg-primary text-primary-foreground'
                       : 'text-muted hover:text-foreground hover:bg-surface-2'
@@ -457,7 +407,7 @@ export default function Projects() {
           <div className="mt-8 sm:mt-10 text-center">
             <button
               onClick={() => setShowAllOther((prev) => !prev)}
-              className="inline-flex items-center gap-2 bg-surface-3 px-4 py-2 text-xs sm:px-6 sm:py-3 sm:text-sm font-semibold text-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="key"
             >
               <span>{showAllOther ? 'Show Less' : `View All Projects (${filteredOtherProjects.length})`}</span>
               {showAllOther ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
@@ -471,269 +421,7 @@ export default function Projects() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
-    </SpotlightSection>
-  );
-}
-
-/**
- * Project 01: Top Hero Showcase Card (CampusSpace)
- */
-function FeaturedHeroCard({ project, onInspect }) {
-  return (
-    <div className="featured-hero-card group overflow-hidden p-6 sm:p-8 lg:p-10">
-      <div className="grid gap-8 lg:grid-cols-12 items-center">
-        {/* Left Side: Editorial Story Details */}
-        <div className="lg:col-span-7 space-y-5">
-          <div>
-            <h3 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors">
-              {project.title}
-            </h3>
-            <p className="mt-2 text-base sm:text-lg text-muted font-normal leading-relaxed">
-              {project.description}
-            </p>
-          </div>
-
-          {/* Spark Quote */}
-          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4 sm:p-5">
-            <p className="text-xs sm:text-sm italic text-foreground/90 leading-relaxed font-normal">
-              &ldquo;Student group chats were flooded with chaotic sales. I realized campus communities needed their own dedicated micro-economy—a trusted space where students could discover, chat, and trade without the noise.&rdquo;
-            </p>
-          </div>
-
-          {/* Highlights Checklist */}
-          <div className="grid gap-2 sm:grid-cols-2 text-xs sm:text-sm text-muted">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-primary shrink-0" />
-              <span>Campus-specific student marketplace</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-primary shrink-0" />
-              <span>Built-in private direct messaging</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-primary shrink-0" />
-              <span>Real-time campus events discovery</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-primary shrink-0" />
-              <span>Under 30-second mobile listing flow</span>
-            </div>
-          </div>
-
-          {/* Tags & Action Buttons */}
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="bg-surface px-3 py-1 text-sm font-medium text-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                onClick={onInspect}
-                className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-light transition-colors"
-              >
-                <BookOpen size={15} />
-                <span>Read Story & Thinking</span>
-              </button>
-
-              {project.demo && (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-foreground hover:text-primary transition-colors"
-                >
-                  <span>Visit Live</span>
-                  <ExternalLink size={14} />
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Right Side: Visual Graphic Canvas */}
-        <div className="lg:col-span-5 relative">
-          <div className="campus-visual">
-            {project.image && (
-              <img
-                src={project.image}
-                alt={project.alt || `${project.title} preview`}
-                className="mb-5 w-full rounded-xl border border-border/60 object-cover aspect-[16/9]"
-              />
-            )}
-            <h4>CampusSpace</h4>
-            <p className="campus-visual-copy">
-              A campus marketplace organized around three everyday actions:
-            </p>
-            <div className="campus-visual-steps" aria-label="Browse, list, and message">
-              <span>Browse</span>
-              <span>List</span>
-              <span>Message</span>
-            </div>
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="campus-visual-link"
-            >
-              Visit the live product <ExternalLink size={14} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MobileFeaturedCarousel({ projects: items, onInspect }) {
-  const containerRef = useRef(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
-
-  const maxOffset = `-${Math.max(items.length - 1, 0) * 100}%`;
-  const x = useTransform(scrollYProgress, [0, 1], ['0%', maxOffset]);
-
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (items.length <= 1) return;
-    const idx = Math.min(
-      items.length - 1,
-      Math.max(0, Math.round(latest * (items.length - 1)))
-    );
-    setActiveIndex(idx);
-  });
-
-  if (prefersReducedMotion) {
-    return (
-      <div className="space-y-4 md:hidden">
-        {items.map((project) => (
-          <FeaturedProjectCard
-            key={project.id}
-            project={project}
-            onInspect={() => onInspect(project)}
-          />
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <div
-      ref={containerRef}
-      className="relative md:hidden"
-      style={{ height: `${Math.max(items.length, 1) * 75}vh` }}
-    >
-      <div className="sticky top-[4.25rem] flex h-[calc(100svh-4.25rem)] flex-col justify-center py-4">
-        <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted">
-          <span>
-            Featured {String(activeIndex + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
-          </span>
-          <span>Scroll to explore</span>
-        </div>
-
-        <div className="overflow-hidden">
-          <Motion.div className="flex will-change-transform" style={{ x }}>
-            {items.map((project) => (
-              <div key={project.id} className="w-full shrink-0 px-1">
-                <FeaturedProjectCard
-                  project={project}
-                  onInspect={() => onInspect(project)}
-                />
-              </div>
-            ))}
-          </Motion.div>
-        </div>
-
-        <div className="mt-4 flex items-center justify-center gap-2" aria-hidden="true">
-          {items.map((project, index) => (
-            <span
-              key={project.id}
-              className={`h-1.5 rounded-full transition-all duration-200 ${
-                index === activeIndex ? 'w-6 bg-primary' : 'w-1.5 bg-border'
-              }`}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function FeaturedProjectCard({ project, onInspect }) {
-  return (
-    <article className="featured-bento-card group flex h-full flex-col justify-between">
-      {project.image && (
-        <div className="featured-project-image">
-          <img
-            src={project.image}
-            alt={project.alt || `${project.title} project preview`}
-            loading="eager"
-          />
-        </div>
-      )}
-      <div className="featured-project-copy p-4 sm:p-8">
-        <div className="space-y-2.5 sm:space-y-4">
-          <div>
-            <h3 className="text-xl sm:text-3xl font-extrabold tracking-tight text-foreground group-hover:text-primary transition-colors">
-              {project.title}
-            </h3>
-            {project.status && <p className="mt-1 text-xs sm:text-sm font-medium text-primary">{project.status}</p>}
-            <p className="mt-1.5 sm:mt-2 text-xs sm:text-base text-muted font-normal leading-relaxed line-clamp-2 md:line-clamp-none">
-              {project.description}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1 sm:pt-2">
-            {project.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className="project-tag">{tag}</span>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-3.5 sm:mt-5 flex flex-wrap items-center gap-3 sm:gap-4">
-          <button
-            onClick={onInspect}
-            className="project-text-link"
-          >
-            <span>Project notes</span>
-            <ArrowUpRight size={14} />
-          </button>
-
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1.5 rounded-full text-muted hover:text-foreground hover:bg-surface-2 transition-colors"
-              title="View GitHub Repository"
-            >
-              <Github size={16} />
-            </a>
-          )}
-          {project.demo && project.demo !== '#' && (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-1.5 rounded-full text-muted hover:text-foreground hover:bg-surface-2 transition-colors"
-              title="Live Demo"
-            >
-            <ExternalLink size={16} />
-          </a>
-          )}
-        </div>
-      </div>
-    </article>
+    </Section>
   );
 }
 
@@ -752,6 +440,7 @@ function ProjectCard({ project, onInspect }) {
           />
         ) : (
           <div className="project-placeholder">
+            <HexBoard decorative />
             <span>{project.title}</span>
           </div>
         )}
